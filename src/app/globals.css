@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink-300: #cbd5e1;
+  --color-ink-400: #94a3b8;
+  --color-ink-500: #64748b;
+  --color-ink-700: #334155;
+  --color-ink-900: #0f172a;
+
+  --font-sans: var(--font-geist-sans);
+  --font-display: var(--font-sora);
+
+  --shadow-soft: 0 4px 24px -6px rgb(15 23 42 / 0.08);
+  --shadow-glow-violet: 0 10px 32px -8px rgb(124 58 237 / 0.35);
+  --shadow-card-hover: 0 24px 60px -24px rgb(124 58 237 / 0.25);
+
+  --animate-marquee: marquee 30s linear infinite;
+  --animate-pulse-slow: pulse-slow 6s ease-in-out infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  @keyframes pulse-slow {
+    0%, 100% { opacity: 0.35; }
+    50% { opacity: 1; }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    @apply bg-white text-ink-900 font-sans antialiased;
+  }
+  ::selection {
+    @apply bg-violet-200 text-violet-900;
+  }
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: #F8FAFC; }
+  ::-webkit-scrollbar-thumb { background: #DDD6FE; border-radius: 9999px; border: 2px solid #F8FAFC; }
+  ::-webkit-scrollbar-thumb:hover { background: #C4B5FD; }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(124,58,237,0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(124,58,237,0.06) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  .mask-fade-x {
+    -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  }
+  .mask-fade-b {
+    -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent);
+    mask-image: linear-gradient(to bottom, black 60%, transparent);
+  }
+}
