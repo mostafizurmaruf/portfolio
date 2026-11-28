@@ -8,7 +8,7 @@ import { SectionHeading } from '@/components/SectionHeading';
 export function Services() {
   return (
     <section id="services" className="relative py-24 sm:py-32">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="w-full px-5 sm:px-8 lg:px-14 xl:px-20">
         <SectionHeading
           eyebrow="What I do"
           title="Services built for ambitious products"
@@ -33,10 +33,10 @@ export function Services() {
                   <Icon className="h-6 w-6" />
                 </div>
 
-                <h3 className="mt-5 font-display text-xl font-semibold text-ink-900">
+                <h3 className="mt-5 font-display text-xl font-semibold text-ink-900 sm:text-2xl">
                   {service.title}
                 </h3>
-                <p className="mt-2.5 text-[15px] leading-relaxed text-ink-700">
+                <p className="mt-2.5 text-[15px] leading-relaxed text-ink-700 sm:text-base">
                   {service.desc}
                 </p>
 

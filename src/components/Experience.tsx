@@ -100,7 +100,7 @@ export function Experience() {
                     </div>
 
                     {/* Role & Company */}
-                    <h3 className="mt-4 font-display text-xl font-bold tracking-tight text-ink-900 group-hover:text-violet-700 transition-colors sm:text-2xl">
+                    <h3 className="mt-4 font-display text-xl font-bold tracking-tight text-ink-900 transition-colors group-hover:text-violet-700 sm:text-2xl xl:text-[1.65rem]">
                       {exp.role}
                     </h3>
                     <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-medium text-ink-500">
@@ -120,7 +120,7 @@ export function Experience() {
                       {exp.highlights.map((item) => (
                         <li
                           key={item}
-                          className="flex items-start gap-2.5 text-sm leading-relaxed text-ink-700"
+                          className="flex items-start gap-2.5 text-sm leading-relaxed text-ink-700 sm:text-[15px]"
                         >
                           <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-violet-500" />
                           <span>{item}</span>

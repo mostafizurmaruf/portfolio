@@ -43,7 +43,7 @@ export function Hero() {
       className="relative flex min-h-screen flex-col justify-between overflow-hidden pt-24 pb-8 sm:pt-28 sm:pb-10"
     >
       <HeroBackground smoothX={smoothX} smoothY={smoothY} />
-      <div className="relative z-10 mx-auto my-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12">
+      <div className="relative z-10 my-auto grid w-full grid-cols-1 items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12 lg:px-14 xl:px-20">
         <motion.div
           variants={container}
           initial="hidden"
@@ -84,7 +84,7 @@ export function Hero() {
 
           <motion.h1
             variants={item}
-            className="mt-6 font-display text-[2.6rem] font-bold leading-[1.05] tracking-tight text-ink-900 sm:text-6xl lg:text-[4.2rem]"
+            className="mt-6 font-display text-[2.75rem] font-bold leading-[1.04] tracking-tight text-ink-900 sm:text-6xl lg:text-[4.5rem] xl:text-[5.25rem]"
           >
             I build
             <span className="relative mx-2 inline-block overflow-hidden">
@@ -111,7 +111,7 @@ export function Hero() {
             web & mobile experiences that feel effortless.
           </motion.h1>
 
-          <motion.p variants={item} className="mt-6 max-w-xl text-lg leading-relaxed text-ink-700">
+          <motion.p variants={item} className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-700 sm:text-xl">
             Full-Stack Developer specializing in React, Flutter, Laravel and scalable backend
             architecture. I turn ambitious product ideas into polished, production-ready
             software — end to end.
@@ -142,8 +142,8 @@ export function Hero() {
               { value: '50', label: 'Happy clients' },
             ].map((stat) => (
               <div key={stat.label} className="flex items-center gap-3">
-                <span className="font-display text-2xl font-bold text-ink-900">{stat.value}</span>
-                <span className="max-w-[6rem] text-sm leading-tight text-ink-500">{stat.label}</span>
+                <span className="font-display text-2xl font-bold text-ink-900 sm:text-3xl">{stat.value}</span>
+                <span className="max-w-[6.5rem] text-sm leading-tight text-ink-500 sm:text-[15px]">{stat.label}</span>
               </div>
             ))}
           </motion.div>
@@ -156,7 +156,7 @@ export function Hero() {
           transition={{ duration: 0.9, delay: 0.3, ease: [0.16, 1, 0.3, 1] as const }}
           className="relative lg:col-span-5"
         >
-          <div className="relative mx-auto max-w-md">
+          <div className="relative mx-auto max-w-md lg:max-w-lg xl:max-w-xl">
             {/* Ambient violet glow */}
             <div className="absolute -inset-6 -z-10 rounded-[2.5rem] bg-gradient-to-br from-violet-400/40 via-indigo-300/30 to-violet-100/20 blur-3xl" />
 

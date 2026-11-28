@@ -11,7 +11,7 @@ interface Props {
 export function SectionHeading({ eyebrow, title, description, align = 'center' }: Props) {
   const center = align === 'center';
   return (
-    <div className={`max-w-2xl ${center ? 'mx-auto text-center' : ''}`}>
+    <div className={`max-w-3xl ${center ? 'mx-auto text-center' : ''}`}>
       <motion.span
         initial={{ opacity: 0, y: 12 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -27,7 +27,7 @@ export function SectionHeading({ eyebrow, title, description, align = 'center' }
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.6, delay: 0.08 }}
-        className="mt-4 font-display text-3xl font-bold tracking-tight text-ink-900 sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]"
+        className="mt-4 font-display text-3xl font-bold tracking-tight text-ink-900 sm:text-5xl lg:text-[3.25rem] xl:text-[3.75rem] lg:leading-[1.08]"
       >
         {title}
       </motion.h2>
@@ -37,7 +37,7 @@ export function SectionHeading({ eyebrow, title, description, align = 'center' }
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.16 }}
-          className="mt-4 text-lg leading-relaxed text-ink-700"
+          className="mt-4 text-lg leading-relaxed text-ink-700 sm:text-xl"
         >
           {description}
         </motion.p>

@@ -56,12 +56,11 @@ export function Navbar() {
         className="fixed inset-x-0 top-0 z-50"
       >
         <div
-          className={`mx-auto flex max-w-7xl items-center justify-between px-5 transition-all duration-300 sm:px-8 ${
+          className={`flex w-full items-center justify-between border-b px-5 transition-all duration-300 sm:px-8 lg:px-14 xl:px-20 ${
             scrolled
-              ? 'mt-3 rounded-2xl border border-slate-200/70 bg-white/70 py-3 shadow-soft backdrop-blur-xl'
-              : 'mt-0 border border-transparent bg-transparent py-5'
+              ? 'border-slate-200/70 bg-white/80 py-3.5 shadow-soft backdrop-blur-xl'
+              : 'border-transparent bg-transparent py-5'
           }`}
-          style={scrolled ? { width: 'calc(100% - 2rem)' } : undefined}
         >
           <Link href="/" className="group flex items-center gap-2.5">
             <span className="relative flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl shadow-glow-violet">
@@ -75,19 +74,19 @@ export function Navbar() {
               />
               <span className="absolute -inset-0.5 -z-10 rounded-xl bg-violet-400/40 opacity-0 blur transition group-hover:opacity-100" />
             </span>
-            <span className="font-display text-base font-semibold tracking-tight text-ink-900">
+            <span className="font-display text-base font-semibold tracking-tight text-ink-900 lg:text-lg">
               mostafizur<span className="text-violet-600">maruf</span>
             </span>
           </Link>
 
-          <nav className="hidden items-center gap-1 md:flex">
+          <nav className="hidden items-center gap-1.5 md:flex">
             {navLinks.map((link) => {
               const isActive = currentActive === link.href;
               return (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`relative rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
+                  className={`relative rounded-lg px-4 py-2 text-base font-medium transition-colors lg:text-[17px] ${
                     isActive ? 'text-violet-700' : 'text-ink-700 hover:text-violet-600'
                   }`}
                 >
@@ -107,7 +106,7 @@ export function Navbar() {
           <div className="flex items-center gap-3">
             <Link
               href="/#contact"
-              className="hidden items-center gap-1.5 rounded-xl bg-gradient-to-br from-violet-600 to-violet-500 px-4 py-2.5 text-sm font-semibold text-white shadow-glow-violet transition-transform hover:scale-[1.03] active:scale-95 sm:flex"
+              className="hidden items-center gap-1.5 rounded-xl bg-gradient-to-br from-violet-600 to-violet-500 px-4 py-2.5 text-sm font-semibold text-white shadow-glow-violet transition-transform hover:scale-[1.03] active:scale-95 sm:flex lg:text-base"
             >
               Get in Touch
               <ArrowUpRight className="h-4 w-4" />
@@ -164,7 +163,7 @@ export function Navbar() {
                     <Link
                       href={link.href}
                       onClick={() => setOpen(false)}
-                      className="flex items-center justify-between rounded-xl px-4 py-3.5 text-base font-medium text-ink-700 transition-colors hover:bg-violet-50 hover:text-violet-700"
+                      className="flex items-center justify-between rounded-xl px-4 py-3.5 text-lg font-medium text-ink-700 transition-colors hover:bg-violet-50 hover:text-violet-700"
                     >
                       {link.label}
                       <ArrowUpRight className="h-4 w-4 text-violet-400" />

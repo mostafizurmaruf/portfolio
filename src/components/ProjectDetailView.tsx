@@ -37,7 +37,7 @@ export function ProjectDetailView({ project, prevProject, nextProject }: Props) 
 
   return (
     <main className="relative pt-28 pb-16 sm:pt-36">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <div className="w-full px-5 sm:px-8 lg:px-14 xl:px-20">
         {/* Back link */}
         <motion.div variants={fadeUp} initial="hidden" animate="show" custom={0}>
           <Link
