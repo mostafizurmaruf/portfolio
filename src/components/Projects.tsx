@@ -1,253 +1,199 @@
 "use client";
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
+import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Monitor, Smartphone } from 'lucide-react';
+import { ArrowUpRight, Monitor, Smartphone } from 'lucide-react';
 import { projects, type Project } from '@/data/projects';
 import { SectionHeading } from '@/components/SectionHeading';
-import { ProjectModal } from '@/components/ProjectModal';
+
+type Filter = 'all' | 'desktop' | 'mobile';
+
+const filters: { id: Filter; label: string }[] = [
+  { id: 'all', label: 'All Work' },
+  { id: 'desktop', label: 'Web Apps' },
+  { id: 'mobile', label: 'Mobile Apps' },
+];
 
 export function Projects() {
-  const [selected, setSelected] = useState<Project | null>(null);
-  const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const [filter, setFilter] = useState<Filter>('all');
 
-  const go = (dir: number) => {
-    setPaused(true);
-    setIndex((i) => (i + dir + projects.length) % projects.length);
-  };
-
-  useEffect(() => {
-    if (paused) return;
-    const id = setInterval(() => {
-      setIndex((i) => (i + 1) % projects.length);
-    }, 6000);
-    return () => clearInterval(id);
-  }, [paused]);
+  const filtered =
+    filter === 'all' ? projects : projects.filter((p) => p.device === filter);
 
   return (
-    <section id="projects" className="relative">
-      {/* Intro panel */}
-      <div className="flex flex-col items-center justify-center px-5 py-24 sm:px-8">
-        <SectionHeading
-          eyebrow="Selected work"
-          title="Projects I'm proud to ship"
-          description="A full-screen carousel showcase. It auto-advances — hover any slide to pause, use the arrows or dots to navigate, then hit GO for the full breakdown."
-        />
+    <section id="projects" className="relative py-24 sm:py-32">
+      {/* Subtle ambient accents */}
+      <div className="pointer-events-none absolute -right-32 top-1/4 -z-10 h-96 w-96 rounded-full bg-violet-100/40 blur-3xl" />
+      <div className="pointer-events-none absolute -left-32 bottom-1/4 -z-10 h-80 w-80 rounded-full bg-violet-50/50 blur-3xl" />
+
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="flex flex-col items-center justify-between gap-8 lg:flex-row lg:items-end">
+          <SectionHeading
+            eyebrow="Selected work"
+            title="Projects I'm proud to ship"
+            description="A curated selection of web platforms, mobile apps, and real-time systems engineered from concept to production."
+            align="left"
+          />
+
+          {/* Minimal filter tabs */}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.15 }}
+            className="inline-flex shrink-0 items-center gap-1 rounded-2xl border border-slate-200/80 bg-white/80 p-1.5 shadow-soft backdrop-blur"
+            role="tablist"
+            aria-label="Filter projects by platform"
+          >
+            {filters.map((tab) => {
+              const active = filter === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setFilter(tab.id)}
+                  className={`relative rounded-xl px-4 py-2 text-sm font-medium transition-colors ${
+                    active ? 'text-violet-700' : 'text-ink-500 hover:text-ink-900'
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="project-filter-pill"
+                      transition={{ type: 'spring', stiffness: 400, damping: 30 }}
+                      className="absolute inset-0 -z-10 rounded-xl bg-violet-100/80"
+                    />
+                  )}
+                  {tab.label}
+                </button>
+              );
+            })}
+          </motion.div>
+        </div>
+
+        {/* Minimal 2-column editorial grid */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="mt-10 flex items-center gap-2 rounded-full border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-medium text-violet-700"
+          layout
+          className="mt-14 grid grid-cols-1 gap-8 md:grid-cols-2 lg:gap-10"
         >
-          <Pause className="h-4 w-4" />
-          Hover to pause auto-scroll
+          <AnimatePresence mode="popLayout">
+            {filtered.map((project, i) => (
+              <ProjectCard key={project.slug} project={project} index={i} />
+            ))}
+          </AnimatePresence>
         </motion.div>
       </div>
-
-      {/* Full-screen carousel */}
-      <div className="relative flex items-center overflow-hidden px-5 py-14 sm:px-8 lg:py-20">
-        {/* Ambient accents */}
-        <div className="pointer-events-none absolute -right-32 top-1/4 -z-10 h-96 w-96 rounded-full bg-violet-100/40 blur-3xl" />
-        <div className="pointer-events-none absolute -left-32 bottom-1/4 -z-10 h-80 w-80 rounded-full bg-violet-50/50 blur-3xl" />
-
-        <div
-          className="relative mx-auto w-full max-w-6xl"
-          onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => setPaused(false)}
-        >
-          {/* Slide stage */}
-          <div className="relative overflow-hidden">
-            <AnimatePresence mode="wait">
-              <ProjectSlide
-                key={projects[index].slug}
-                project={projects[index]}
-                index={index}
-                total={projects.length}
-                onOpen={() => setSelected(projects[index])}
-              />
-            </AnimatePresence>
-          </div>
-
-          {/* Controls */}
-          <div className="mt-6 flex items-center justify-between sm:mt-8">
-            {/* Dots */}
-            <div className="flex items-center gap-2">
-              {projects.map((p, i) => (
-                <button
-                  key={p.slug}
-                  onClick={() => {
-                    setPaused(true);
-                    setIndex(i);
-                  }}
-                  aria-label={`Go to project ${i + 1}`}
-                  className={`h-2 rounded-full transition-all duration-300 ${
-                    i === index
-                      ? 'w-8 bg-violet-600'
-                      : 'w-2 bg-slate-300 hover:bg-violet-300'
-                  }`}
-                />
-              ))}
-            </div>
-
-            {/* Arrows */}
-            <div className="flex items-center gap-2.5">
-              <button
-                onClick={() => go(-1)}
-                aria-label="Previous project"
-                className="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-ink-700 shadow-soft transition-all hover:border-violet-400 hover:text-violet-700 hover:shadow-glow-violet active:scale-95"
-              >
-                <ArrowLeft className="h-5 w-5" />
-              </button>
-              <button
-                onClick={() => go(1)}
-                aria-label="Next project"
-                className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 to-violet-500 text-white shadow-glow-violet transition-transform hover:scale-105 active:scale-95"
-              >
-                <ArrowRight className="h-5 w-5" />
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <ProjectModal project={selected} onClose={() => setSelected(null)} />
     </section>
   );
 }
 
-function ProjectSlide({
-  project,
-  index,
-  total,
-  onOpen,
-}: {
-  project: Project;
-  index: number;
-  total: number;
-  onOpen: () => void;
-}) {
+function ProjectCard({ project, index }: { project: Project; index: number }) {
   const isMobile = project.device === 'mobile';
-  const [previewBlurred, setPreviewBlurred] = useState(false);
+  const visibleTech = project.tech.slice(0, 4);
+  const extraCount = project.tech.length - visibleTech.length;
 
   return (
-    <motion.div
-      initial={{ opacity: 0, x: 80 }}
-      animate={{ opacity: 1, x: 0 }}
-      exit={{ opacity: 0, x: -80 }}
-      transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] as const }}
-      className="group flex flex-col gap-5 lg:gap-7"
+    <motion.article
+      layout
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, scale: 0.96 }}
+      viewport={{ once: true, margin: '-60px' }}
+      transition={{
+        duration: 0.55,
+        delay: index * 0.08,
+        ease: [0.16, 1, 0.3, 1] as const,
+      }}
+      className="group"
     >
-      {/* Full container image — always visible */}
-      <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-soft transition-all duration-500 group-hover:border-violet-300 group-hover:shadow-card-hover sm:aspect-[2/1] lg:aspect-[2.4/1]">
-        <img
-          src={project.cover}
-          alt={project.title}
-          loading="lazy"
-          className={`absolute inset-0 h-full w-full object-cover transition-all duration-500 ${
-            previewBlurred ? 'scale-100 blur-md' : 'scale-105'
-          }`}
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink-900/40 via-transparent to-transparent" />
+      <Link
+        href={`/projects/${project.slug}`}
+        className="flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-3 shadow-soft transition-all duration-500 hover:-translate-y-1.5 hover:border-violet-300 hover:shadow-card-hover"
+      >
+        {/* Visual container */}
+        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-slate-100">
+          <img
+            src={project.cover}
+            alt={project.title}
+            loading="lazy"
+            className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-ink-900/55 via-ink-900/10 to-transparent opacity-80 transition-opacity duration-500 group-hover:opacity-90" />
 
-        {/* GO button — appears on hover, blurs the image on hover */}
-        <div className="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-500 group-hover:opacity-100">
-          <GoButton onClick={onOpen} onHoverChange={setPreviewBlurred} />
-        </div>
-      </div>
-
-      {/* Content below image */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-3 text-sm font-medium text-ink-500">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-violet-100 px-3 py-1 text-xs font-semibold text-violet-700">
+          {/* Top badges */}
+          <div className="absolute inset-x-4 top-4 flex items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-ink-900 shadow-sm backdrop-blur-md">
               {isMobile ? (
-                <Smartphone className="h-3.5 w-3.5" />
+                <Smartphone className="h-3.5 w-3.5 text-violet-600" />
               ) : (
-                <Monitor className="h-3.5 w-3.5" />
+                <Monitor className="h-3.5 w-3.5 text-violet-600" />
               )}
               {project.category}
             </span>
-            <span>{project.year}</span>
-            <span className="text-ink-300">/</span>
-            <span className="text-xs font-semibold text-ink-400">
-              0{index + 1} / 0{total}
+            <span className="rounded-full bg-ink-900/60 px-2.5 py-1 font-mono text-xs font-medium text-white backdrop-blur-md">
+              {project.year}
             </span>
           </div>
 
-          <h3 className="mt-3 font-display text-3xl font-bold leading-[1.05] tracking-tight text-ink-900 sm:text-4xl lg:text-5xl">
-            {project.title}
-          </h3>
-          <p className="mt-2.5 max-w-md text-base leading-relaxed text-ink-700">
-            {project.tagline}
-          </p>
+          {/* Bottom-right hover CTA */}
+          <div className="absolute bottom-4 right-4 translate-y-2 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-semibold text-violet-700 shadow-lg">
+              Case Study
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </span>
+          </div>
+
+          {/* Bottom-left key metric */}
+          {project.metrics[0] && (
+            <div className="absolute bottom-4 left-4">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/15 px-3 py-1 text-xs font-medium text-white backdrop-blur-md">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                {project.metrics[0].label}:{' '}
+                <strong className="font-semibold">{project.metrics[0].value}</strong>
+              </span>
+            </div>
+          )}
         </div>
 
-        <button
-          onClick={onOpen}
-          className="group/btn inline-flex shrink-0 items-center gap-2 self-start rounded-xl border border-violet-200 bg-white px-5 py-3 text-sm font-semibold text-violet-700 shadow-soft transition-all hover:border-violet-500 hover:shadow-glow-violet sm:self-auto"
-        >
-          View details
-          <ArrowUpRight className="h-4 w-4 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
-        </button>
-      </div>
-    </motion.div>
-  );
-}
+        {/* Card body */}
+        <div className="flex flex-1 flex-col justify-between p-4 sm:p-5">
+          <div>
+            <div className="flex items-start justify-between gap-4">
+              <div className="flex items-baseline gap-2.5">
+                <span className="font-mono text-xs font-semibold text-violet-500">
+                  0{index + 1}
+                </span>
+                <h3 className="font-display text-2xl font-bold tracking-tight text-ink-900 transition-colors group-hover:text-violet-700">
+                  {project.title}
+                </h3>
+              </div>
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200/80 bg-slate-50 text-ink-500 transition-all duration-300 group-hover:border-violet-300 group-hover:bg-violet-600 group-hover:text-white">
+                <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </span>
+            </div>
 
-function GoButton({
-  onClick,
-  onHoverChange,
-}: {
-  onClick: () => void;
-  onHoverChange: (hovering: boolean) => void;
-}) {
-  return (
-    <motion.button
-      onClick={onClick}
-      onMouseEnter={() => onHoverChange(true)}
-      onMouseLeave={() => onHoverChange(false)}
-      whileHover={{ scale: 1.08 }}
-      whileTap={{ scale: 0.95 }}
-      transition={{ type: 'spring', stiffness: 320, damping: 20 }}
-      className="group/go relative flex h-24 w-24 items-center justify-center rounded-full sm:h-28 sm:w-28"
-      aria-label="Open project details"
-    >
-      {/* Rotating conic-gradient ring */}
-      <motion.span
-        className="absolute inset-0 rounded-full"
-        style={{
-          background:
-            'conic-gradient(from 0deg, #7C3AED, #C4B5FD, #8B5CF6, #7C3AED)',
-        }}
-        animate={{ rotate: 360 }}
-        transition={{ duration: 4, repeat: Infinity, ease: 'linear' }}
-      />
-      {/* Pulsing outer glow */}
-      <motion.span
-        className="absolute -inset-3 rounded-full bg-violet-500/30 blur-xl"
-        animate={{ opacity: [0.3, 0.7, 0.3], scale: [1, 1.1, 1] }}
-        transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-      />
-      {/* Inner solid disc */}
-      <span className="relative z-10 flex h-[4.5rem] w-[4.5rem] items-center justify-center rounded-full bg-white shadow-glow-violet sm:h-20 sm:w-20">
-        <span className="flex flex-col items-center leading-none">
-          <span className="font-display text-2xl font-extrabold tracking-tight text-violet-700">
-            GO
-          </span>
-          <span className="mt-0.5 text-[8px] font-semibold uppercase tracking-widest text-ink-400">
-            View
-          </span>
-        </span>
-      </span>
-      {/* Arrow that nudges */}
-      <motion.span
-        className="absolute -right-1 -top-1 z-20 flex h-6 w-6 items-center justify-center rounded-full bg-violet-600 text-white shadow-lg sm:h-7 sm:w-7"
-        animate={{ y: [0, -3, 0] }}
-        transition={{ duration: 1.4, repeat: Infinity, ease: 'easeInOut' }}
-      >
-        <ArrowRight className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
-      </motion.span>
-    </motion.button>
+            <p className="mt-2 text-[15px] leading-relaxed text-ink-700">
+              {project.tagline}
+            </p>
+          </div>
+
+          <div className="mt-5 flex flex-wrap items-center gap-1.5 border-t border-slate-100 pt-4">
+            {visibleTech.map((t) => (
+              <span
+                key={t}
+                className="rounded-lg border border-slate-200/80 bg-slate-50/80 px-2.5 py-1 text-xs font-medium text-ink-700 transition-colors group-hover:border-violet-200 group-hover:bg-violet-50/70 group-hover:text-violet-700"
+              >
+                {t}
+              </span>
+            ))}
+            {extraCount > 0 && (
+              <span className="rounded-lg px-2 py-1 text-xs font-medium text-ink-400">
+                +{extraCount}
+              </span>
+            )}
+          </div>
+        </div>
+      </Link>
+    </motion.article>
   );
 }

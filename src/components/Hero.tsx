@@ -1,7 +1,9 @@
 "use client";
 import { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import Image from 'next/image';
+import { motion, AnimatePresence, useMotionValue, useSpring, useMotionTemplate } from 'framer-motion';
 import { ArrowRight, FolderGit2, Sparkles, Dot } from 'lucide-react';
+import { techStack } from '@/data/tech';
 
 const workModes = ['Remote Work', 'Hybrid', 'On Site'];
 
@@ -16,6 +18,10 @@ const item = {
 
 export function Hero() {
   const [modeIndex, setModeIndex] = useState(0);
+  const mouseX = useMotionValue(50);
+  const mouseY = useMotionValue(40);
+  const smoothX = useSpring(mouseX, { stiffness: 90, damping: 24 });
+  const smoothY = useSpring(mouseY, { stiffness: 90, damping: 24 });
 
   useEffect(() => {
     const id = setInterval(() => {
@@ -24,36 +30,56 @@ export function Hero() {
     return () => clearInterval(id);
   }, []);
 
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    mouseX.set(((e.clientX - rect.left) / rect.width) * 100);
+    mouseY.set(((e.clientY - rect.top) / rect.height) * 100);
+  };
+
   return (
-    <section id="home" className="relative flex min-h-screen items-center overflow-hidden pt-28 pb-16">
-      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-12">
+    <section
+      id="home"
+      onMouseMove={handleMouseMove}
+      className="relative flex min-h-screen flex-col justify-between overflow-hidden pt-24 pb-8 sm:pt-28 sm:pb-10"
+    >
+      <HeroBackground smoothX={smoothX} smoothY={smoothY} />
+      <div className="relative z-10 mx-auto my-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12">
         <motion.div
           variants={container}
           initial="hidden"
           animate="show"
           className="lg:col-span-7"
         >
-          <motion.div variants={item} className="inline-flex items-center gap-1.5 rounded-full border border-violet-200 bg-violet-50/80 px-3.5 py-1.5 text-sm font-medium text-violet-700 backdrop-blur">
-            <span className="relative flex h-2 w-2">
+          <motion.div
+            variants={item}
+            layout
+            transition={{ layout: { duration: 0.45, ease: [0.16, 1, 0.3, 1] as const } }}
+            className="inline-flex items-center gap-1.5 rounded-full border border-violet-200 bg-violet-50/80 px-3.5 py-1.5 text-sm font-medium text-violet-700 backdrop-blur"
+          >
+            <span className="relative flex h-2 w-2 shrink-0">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-violet-500 opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-violet-600" />
             </span>
-            Open for Opportunities
-            <Dot className="h-4 w-4 text-violet-400" />
-            <span className="relative inline-grid overflow-hidden">
+            <span className="whitespace-nowrap">Open for Opportunities</span>
+            <Dot className="h-4 w-4 shrink-0 text-violet-400" />
+            <motion.span
+              layout
+              transition={{ layout: { duration: 0.45, ease: [0.16, 1, 0.3, 1] as const } }}
+              className="relative inline-grid overflow-hidden py-0.5"
+            >
               <AnimatePresence mode="popLayout" initial={false}>
                 <motion.span
                   key={workModes[modeIndex]}
-                  initial={{ y: '100%', opacity: 0 }}
-                  animate={{ y: '0%', opacity: 1 }}
-                  exit={{ y: '-100%', opacity: 0 }}
-                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] as const }}
+                  initial={{ y: 10, opacity: 0, filter: 'blur(4px)' }}
+                  animate={{ y: 0, opacity: 1, filter: 'blur(0px)' }}
+                  exit={{ y: -10, opacity: 0, filter: 'blur(4px)' }}
+                  transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] as const }}
                   className="col-start-1 row-start-1 whitespace-nowrap"
                 >
                   {workModes[modeIndex]}
                 </motion.span>
               </AnimatePresence>
-            </span>
+            </motion.span>
           </motion.div>
 
           <motion.h1
@@ -131,61 +157,56 @@ export function Hero() {
           className="relative lg:col-span-5"
         >
           <div className="relative mx-auto max-w-md">
-            {/* Glow */}
-            <div className="absolute -inset-6 -z-10 rounded-[2rem] bg-gradient-to-br from-violet-300/40 to-violet-100/20 blur-3xl" />
+            {/* Ambient violet glow */}
+            <div className="absolute -inset-6 -z-10 rounded-[2.5rem] bg-gradient-to-br from-violet-400/40 via-indigo-300/30 to-violet-100/20 blur-3xl" />
 
-            {/* Code card */}
+            {/* Portrait frame with theme-matched animated backdrop */}
             <motion.div
-              animate={{ y: [0, -10, 0] }}
+              animate={{ y: [0, -8, 0] }}
               transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-              className="overflow-hidden rounded-2xl border border-slate-200 bg-white/90 shadow-card-hover backdrop-blur"
+              className="group relative overflow-hidden rounded-[2rem] border border-violet-200/80 bg-gradient-to-br from-violet-600 via-violet-500 to-indigo-600 pt-4 shadow-card-hover"
             >
-              <div className="flex items-center gap-2 border-b border-slate-100 bg-slate-50/80 px-4 py-3">
-                <span className="h-3 w-3 rounded-full bg-red-400" />
-                <span className="h-3 w-3 rounded-full bg-amber-400" />
-                <span className="h-3 w-3 rounded-full bg-green-400" />
-                <span className="ml-2 text-xs font-medium text-ink-500">developer.ts</span>
+              {/* Subtle grid & animated inner aura */}
+              <div className="pointer-events-none absolute inset-0 grid-bg opacity-20" />
+              <motion.div
+                aria-hidden
+                animate={{ scale: [1, 1.15, 1], opacity: [0.45, 0.75, 0.45] }}
+                transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
+                className="pointer-events-none absolute left-1/2 top-1/3 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/25 blur-3xl"
+              />
+
+              {/* Portrait image */}
+              <div className="relative z-10 aspect-[5/5.4] w-full overflow-hidden">
+                <Image
+                  src="/me-hero.png"
+                  alt="Mostafizur Rahman Maruf"
+                  width={559}
+                  height={673}
+                  priority
+                  className="h-full w-full origin-bottom object-contain object-bottom transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                />
               </div>
-              <pre className="p-5 text-sm leading-relaxed">
-                <code className="block space-y-1.5">
-                  <span className="block">
-                    <span className="text-violet-600">const</span>{' '}
-                    <span className="text-ink-900">developer</span>{' '}
-                    <span className="text-ink-500">=</span> {'{'}
-                  </span>
-                  <span className="block text-ink-500">
-                    <span className="text-violet-600">name</span>:{' '}
-                    <span className="text-emerald-600">&apos;Mostafizur Rahman Maruf&apos;</span>,
-                  </span>
-                  <span className="block text-ink-500">
-                    <span className="text-violet-600">role</span>:{' '}
-                    <span className="text-emerald-600">&apos;Full-Stack Engineer&apos;</span>,
-                  </span>
-                  <span className="block text-ink-500">
-                    <span className="text-violet-600">stack</span>:{' '}
-                    <span className="text-emerald-600">&apos;React&apos;</span>,{' '}
-                    <span className="text-emerald-600">&apos;Flutter&apos;</span>,{' '}
-                    <span className="text-emerald-600">&apos;Node&apos;</span>,
-                    <span className="text-emerald-600">&apos;Laravel&apos;</span>,
-                  </span>
-                  <span className="block text-ink-500">
-                    <span className="text-violet-600">focus</span>:{' '}
-                    <span className="text-emerald-600">&apos;craft &amp; performance&apos;</span>,
-                  </span>
-                  <span className="block text-ink-500">
-                    <span className="text-violet-600">available</span>:{' '}
-                    <span className="text-violet-600">true</span>,
-                  </span>
-                  <span className="block text-ink-500">{'}'};</span>
-                </code>
-              </pre>
+
+              {/* Minimal glassmorphic footer bar */}
+              <div className="relative z-20 flex items-center justify-between border-t border-white/15 bg-ink-900/35 px-5 py-3.5 backdrop-blur-md">
+                <div>
+                  <p className="font-display text-sm font-semibold text-white">
+                    Mostafizur Rahman Maruf
+                  </p>
+                  <p className="text-xs text-violet-200">Full-Stack Web &amp; Mobile Engineer</p>
+                </div>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-medium text-white">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                  Available
+                </span>
+              </div>
             </motion.div>
 
             {/* Floating chips */}
             <motion.div
               animate={{ y: [0, 12, 0] }}
               transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-              className="absolute -left-6 bottom-0 hidden rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 shadow-soft sm:block"
+              className="absolute -left-6 bottom-20 z-20 hidden rounded-xl border border-slate-200 bg-white/95 px-3.5 py-2.5 shadow-soft backdrop-blur sm:block"
             >
               <div className="flex items-center gap-2 text-sm font-medium text-ink-700">
                 <Sparkles className="h-4 w-4 text-violet-500" />
@@ -195,7 +216,7 @@ export function Hero() {
             <motion.div
               animate={{ y: [0, -12, 0] }}
               transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut', delay: 1.5 }}
-              className="absolute -right-4 top-0 hidden rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 shadow-soft sm:block"
+              className="absolute -right-4 top-6 z-20 hidden rounded-xl border border-slate-200 bg-white/95 px-3.5 py-2.5 shadow-soft backdrop-blur sm:block"
             >
               <div className="flex items-center gap-2 text-sm font-medium text-ink-700">
                 <span className="flex h-2 w-2 rounded-full bg-green-500" />
@@ -205,6 +226,125 @@ export function Hero() {
           </div>
         </motion.div>
       </div>
+
+      {/* Tools I reach for daily — visible at the bottom of the 100vh hero */}
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, delay: 0.45, ease: [0.16, 1, 0.3, 1] as const }}
+        className="relative z-10 mt-10 w-full"
+      >
+        <p className="mb-4 text-center text-xs font-semibold uppercase tracking-widest text-ink-400">
+          Tools I reach for daily
+        </p>
+        <div className="relative mask-fade-x overflow-hidden">
+          <div className="flex w-max animate-marquee gap-3.5 hover:[animation-play-state:paused]">
+            {[...techStack, ...techStack].map((tech, i) => (
+              <div
+                key={`${tech.name}-${i}`}
+                className="flex items-center gap-2.5 rounded-xl border border-slate-200/90 bg-white/90 px-4 py-2.5 shadow-soft backdrop-blur transition-colors hover:border-violet-200"
+              >
+                <img
+                  src={tech.icon}
+                  alt={tech.name}
+                  className="h-6 w-6 object-contain"
+                />
+                <span className="whitespace-nowrap font-display text-sm font-semibold text-ink-900">
+                  {tech.name}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </motion.div>
     </section>
+  );
+}
+
+const particles = [
+  { left: '10%', top: '24%', size: 7, duration: 5.5, delay: 0 },
+  { left: '24%', top: '72%', size: 5, duration: 7, delay: 0.8 },
+  { left: '44%', top: '18%', size: 6, duration: 6, delay: 0.4 },
+  { left: '62%', top: '76%', size: 7, duration: 7.5, delay: 1.2 },
+  { left: '82%', top: '24%', size: 6, duration: 6.5, delay: 0.6 },
+  { left: '90%', top: '62%', size: 5, duration: 5.8, delay: 1.5 },
+];
+
+function HeroBackground({
+  smoothX,
+  smoothY,
+}: {
+  smoothX: ReturnType<typeof useSpring>;
+  smoothY: ReturnType<typeof useSpring>;
+}) {
+  const spotlight = useMotionTemplate`radial-gradient(520px circle at ${smoothX}% ${smoothY}%, rgba(124, 58, 237, 0.12), transparent 70%)`;
+
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-0 z-0 overflow-hidden mask-fade-b">
+      {/* Interactive cursor spotlight */}
+      <motion.div className="absolute inset-0" style={{ background: spotlight }} />
+
+      {/* Animated breathing aurora blobs */}
+      <motion.div
+        animate={{ x: [0, 45, 0], y: [0, -30, 0], scale: [1, 1.12, 1] }}
+        transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
+        className="absolute -left-20 top-10 h-[28rem] w-[28rem] rounded-full bg-violet-300/35 blur-[100px]"
+      />
+      <motion.div
+        animate={{ x: [0, -40, 0], y: [0, 32, 0], scale: [1, 1.14, 1] }}
+        transition={{ duration: 11, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
+        className="absolute right-[-5rem] top-1/4 h-[30rem] w-[30rem] rounded-full bg-indigo-300/30 blur-[110px]"
+      />
+
+      {/* Rotating orbital rings */}
+      <motion.div
+        animate={{ rotate: 360 }}
+        transition={{ duration: 28, repeat: Infinity, ease: 'linear' }}
+        className="absolute right-[4%] top-1/2 hidden h-[34rem] w-[34rem] -translate-y-1/2 rounded-full border border-dashed border-violet-300/60 lg:block"
+      >
+        <span className="absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full bg-violet-500 shadow-[0_0_14px_rgba(124,58,237,0.8)]" />
+        <span className="absolute -bottom-1.5 left-1/2 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-indigo-500 shadow-[0_0_12px_rgba(99,102,241,0.7)]" />
+      </motion.div>
+      <motion.div
+        animate={{ rotate: -360 }}
+        transition={{ duration: 38, repeat: Infinity, ease: 'linear' }}
+        className="absolute right-[10%] top-1/2 hidden h-[24rem] w-[24rem] -translate-y-1/2 rounded-full border border-violet-200/70 lg:block"
+      >
+        <span className="absolute left-0 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet-400" />
+      </motion.div>
+
+      {/* Full-span gliding light beams */}
+      <motion.div
+        animate={{ left: ['-20%', '115%'], opacity: [0, 1, 1, 0] }}
+        transition={{ duration: 5.5, repeat: Infinity, repeatDelay: 1.5, ease: 'easeInOut' }}
+        className="absolute top-[26%] h-[1.5px] w-56 bg-gradient-to-r from-transparent via-violet-500/80 to-transparent"
+      />
+      <motion.div
+        animate={{ left: ['115%', '-20%'], opacity: [0, 1, 1, 0] }}
+        transition={{ duration: 6.5, repeat: Infinity, repeatDelay: 2, delay: 1.2, ease: 'easeInOut' }}
+        className="absolute top-[68%] h-[1.5px] w-64 bg-gradient-to-r from-transparent via-indigo-500/70 to-transparent"
+      />
+      <motion.div
+        animate={{ top: ['-20%', '115%'], opacity: [0, 1, 1, 0] }}
+        transition={{ duration: 6, repeat: Infinity, repeatDelay: 2, delay: 0.8, ease: 'easeInOut' }}
+        className="absolute left-[20%] w-[1.5px] h-48 bg-gradient-to-b from-transparent via-violet-500/70 to-transparent"
+      />
+      <motion.div
+        animate={{ top: ['115%', '-20%'], opacity: [0, 1, 1, 0] }}
+        transition={{ duration: 7, repeat: Infinity, repeatDelay: 1.8, delay: 2.2, ease: 'easeInOut' }}
+        className="absolute right-[22%] w-[1.5px] h-48 bg-gradient-to-b from-transparent via-violet-400/70 to-transparent"
+      />
+
+      {/* Floating particles */}
+      {particles.map((p, i) => (
+        <motion.span
+          key={i}
+          style={{ left: p.left, top: p.top, width: p.size, height: p.size }}
+          animate={{ y: [0, -24, 0], opacity: [0.25, 0.8, 0.25], scale: [1, 1.35, 1] }}
+          transition={{ duration: p.duration, repeat: Infinity, delay: p.delay, ease: 'easeInOut' }}
+          className="absolute rounded-full bg-violet-400/60"
+        />
+      ))}
+    </div>
   );
 }

@@ -1,4 +1,5 @@
 "use client";
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { services } from '@/data/services';
@@ -50,10 +51,13 @@ export function Services() {
                   ))}
                 </ul>
 
-                <div className="mt-6 flex items-center gap-1.5 text-sm font-semibold text-violet-600 opacity-0 transition-all duration-300 group-hover:opacity-100">
-                  Learn more
+                <Link
+                  href="/#contact"
+                  className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-violet-600 opacity-0 transition-all duration-300 group-hover:opacity-100"
+                >
+                  Discuss a project
                   <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </div>
+                </Link>
               </motion.article>
             );
           })}

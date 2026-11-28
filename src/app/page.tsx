@@ -1,8 +1,8 @@
 import { AmbientBackground } from '@/components/AmbientBackground';
 import { Navbar } from '@/components/Navbar';
 import { Hero } from '@/components/Hero';
-import { Services } from '@/components/Services';
 import { Projects } from '@/components/Projects';
+import { Experience } from '@/components/Experience';
 import { About } from '@/components/About';
 import { Footer } from '@/components/Footer';
 
@@ -13,8 +13,8 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
-        <Services />
         <Projects />
+        <Experience />
         <About />
       </main>
       <Footer />
