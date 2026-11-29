@@ -17,7 +17,7 @@ import {
   Smartphone,
   Sparkles,
 } from 'lucide-react';
-import type { Project } from '@/data/projects';
+import type { Project } from '@/lib/types';
 
 interface Props {
   project: Project;

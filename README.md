@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio
 
-## Getting Started
+Next.js 16 portfolio. The editable home-page content
+(projects, experience, about, contact) lives in MySQL via Prisma and is edited from the `/settings` admin panel.
 
-First, run the development server:
+## Setup
 
 ```bash
+npm install                      # also runs `prisma generate`
+cp .env.example .env             # then fill in DATABASE_URL
+mysql -u root -p -e "CREATE DATABASE portfolio CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"
+npm run db:migrate               # create tables
+npm run db:seed                  # fill with the initial content
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Site: http://localhost:3000
+- Admin: http://localhost:3000/settings — on first visit you create the admin
+  account (email + password). Change them later under Settings → Account.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+In production run `npm run db:deploy` instead of `db:migrate`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## REST API
 
-## Learn More
+`GET` endpoints are public; every write needs the admin session cookie
+(set by `POST /api/auth/login`; sessions are stored in the `Session` table). Bodies are JSON and validated with Zod
+(`src/lib/validation.ts`); validation errors return `422` with per-field `details`.
 
-To learn more about Next.js, take a look at the following resources:
+| Method | Path | Description |
+| --- | --- | --- |
+| POST | `/api/auth/setup` | first run only: `{ "email", "password" }` → creates the admin |
+| POST | `/api/auth/login` | `{ "email", "password" }` → sets session cookie |
+| POST | `/api/auth/logout` | clears session |
+| POST | `/api/uploads` | multipart `file` + `kind` (`image`: PNG/JPG/WEBP/GIF/AVIF/SVG ≤ 5 MB, or `pdf` ≤ 10 MB) → `{ "url" }`, served at `/uploads/:id` |
+| GET / PUT | `/api/account` | `{ "email", "currentPassword", "newPassword"? }` → change login |
+| GET / PUT | `/api/about` | about section |
+| GET / PUT | `/api/contact` | email, WhatsApp, resume, location, social links |
+| GET / POST | `/api/projects` | list / create project |
+| GET / PUT / DELETE | `/api/projects/:id` | read / update / delete project |
+| GET / POST | `/api/experiences` | list / create experience |
+| GET / PUT / DELETE | `/api/experiences/:id` | read / update / delete experience |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Layout
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `prisma/schema.prisma` — models: `About`, `Contact` (single row, id 1), `Project`, `Experience`, `Admin`, `Session`, `Upload` (images stored in MySQL)
+- `prisma/seed.ts` — seeds from `src/lib/defaults.ts` and `src/data/*`
+- `src/lib/` — Prisma client, data getters, auth, validation, API helpers
+- `src/app/api/` — route handlers
+- `src/app/settings/` — admin panel; `src/proxy.ts` redirects to login when signed out

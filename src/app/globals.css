@@ -40,6 +40,18 @@
   ::selection {
     @apply bg-violet-200 text-violet-900;
   }
+  /* Tailwind v4 resets buttons to the default cursor — restore the hand */
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  select:not(:disabled),
+  label:has(> input[type='checkbox']),
+  input[type='checkbox']:not(:disabled),
+  input[type='file']:not(:disabled) {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
   /* Custom scrollbar */
   ::-webkit-scrollbar { width: 10px; height: 10px; }
   ::-webkit-scrollbar-track { background: #F8FAFC; }

@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, Sparkles } from 'lucide-react';
-import { projects, type Project } from '@/data/projects';
+import type { Project } from '@/lib/types';
 
 const marqueeItems = [
   'UI/UX Craft',
@@ -13,7 +13,7 @@ const marqueeItems = [
   'Scalable APIs',
 ];
 
-export function Projects() {
+export function Projects({ projects }: { projects: Project[] }) {
   return (
     <section
       id="projects"
@@ -60,6 +60,7 @@ export function Projects() {
 
           <div className="flex flex-wrap items-center gap-3">
             {/* Primary pill button with animated double-arrow swap */}
+            {projects[0] && (
             <Link
               href={`/projects/${projects[0].slug}`}
               className="group inline-flex items-center gap-3 rounded-full bg-white py-2.5 pl-5 pr-2.5 text-sm font-semibold text-ink-900 shadow-lg transition-colors hover:bg-violet-100"
@@ -70,6 +71,7 @@ export function Projects() {
                 <ArrowUpRight className="absolute h-4 w-4 -translate-x-6 translate-y-6 transition-transform duration-300 group-hover:translate-x-0 group-hover:translate-y-0" />
               </span>
             </Link>
+            )}
           </div>
         </div>
 

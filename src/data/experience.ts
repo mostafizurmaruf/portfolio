@@ -1,12 +1,8 @@
-export interface ExperienceItem {
-  role: string;
-  company: string;
-  location: string;
-  period: string;
-  current?: boolean;
-  highlights: string[];
-  tech: string[];
-}
+import type { ExperienceItem } from '../lib/types';
+
+export type { ExperienceItem } from '../lib/types';
+
+/** Seed data — the live site reads experience from the database. */
 
 export const experiences: ExperienceItem[] = [
   {

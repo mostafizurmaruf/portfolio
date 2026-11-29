@@ -1,0 +1,110 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+// About section (singleton row, id = 1)
+model About {
+  id          Int      @id @default(1)
+  eyebrow     String
+  title       String
+  description String   @db.Text
+  avatarUrl   String   @db.VarChar(1024)
+  location    String
+  bio         Json // string[] (paragraphs)
+  traits      Json // string[]
+  stats       Json // { value, label, sub, icon }[]
+  focusAreas  Json // string[]
+  updatedAt   DateTime @updatedAt
+}
+
+// Contact / footer information (singleton row, id = 1)
+model Contact {
+  id        Int      @id @default(1)
+  email     String
+  whatsapp  String
+  resumeUrl String   @db.VarChar(1024)
+  location  String
+  socials   Json // { label, href, icon }[]
+  updatedAt DateTime @updatedAt
+}
+
+enum Device {
+  desktop
+  mobile
+}
+
+model Project {
+  id           Int      @id @default(autoincrement())
+  slug         String   @unique
+  title        String
+  category     String
+  tagline      String
+  year         String
+  cover        String   @db.VarChar(1024)
+  device       Device   @default(desktop)
+  tech         Json // string[]
+  liveUrl      String   @db.VarChar(1024)
+  description  String   @db.Text
+  challenge    String   @db.Text
+  outcome      String   @db.Text
+  features     Json // string[]
+  architecture String   @db.Text
+  role         String
+  duration     String
+  sortOrder    Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([sortOrder])
+}
+
+model Experience {
+  id         Int      @id @default(autoincrement())
+  role       String
+  company    String
+  location   String
+  period     String
+  current    Boolean  @default(false)
+  logo       String   @default("") @db.VarChar(1024) // company logo URL (optional)
+  highlights Json // string[]
+  tech       Json // string[]
+  sortOrder  Int      @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([sortOrder])
+}
+
+// Admin panel login. Created from /settings/login on first run.
+model Admin {
+  id           Int       @id @default(autoincrement())
+  email        String    @unique
+  passwordHash String
+  sessions     Session[]
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+model Session {
+  id        String   @id // SHA-256 of the cookie token; the raw token is never stored
+  adminId   Int
+  admin     Admin    @relation(fields: [adminId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([adminId])
+}
+
+// Images uploaded from the admin panel, served at /uploads/<id>
+model Upload {
+  id        String   @id @db.VarChar(40) // random id + file extension, e.g. "k3j…9a.webp"
+  mime      String
+  size      Int
+  data      Bytes    @db.LongBlob
+  createdAt DateTime @default(now())
+}

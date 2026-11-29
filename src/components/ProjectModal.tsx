@@ -1,8 +1,8 @@
 "use client";
 import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, GitBranch, X, Check, Layers, Wrench, Clock, User } from 'lucide-react';
-import type { Project } from '@/data/projects';
+import { ArrowUpRight, X, Check, Layers, Wrench, Clock, User } from 'lucide-react';
+import type { Project } from '@/lib/types';
 
 interface Props {
   project: Project | null;
@@ -133,15 +133,6 @@ export function ProjectModal({ project, onClose }: Props) {
                 >
                   Live Demo
                   <ArrowUpRight className="h-4 w-4" />
-                </a>
-                <a
-                  href={project.githubUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-ink-700 transition-all hover:border-violet-300 hover:text-violet-700"
-                >
-                  <GitBranch className="h-4 w-4" />
-                  Source Code
                 </a>
               </div>
             </div>

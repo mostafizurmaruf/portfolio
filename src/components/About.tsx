@@ -1,32 +1,19 @@
 "use client";
 import { motion } from 'framer-motion';
-import { CheckCircle2, Clock, Layers, MapPin, Rocket, ShieldCheck, Zap } from 'lucide-react';
+import { CheckCircle2, Layers, MapPin } from 'lucide-react';
 import { SectionHeading } from '@/components/SectionHeading';
+import { getIcon } from '@/lib/icons';
+import type { AboutData } from '@/lib/types';
 
-const traits = [
-  'Clean, maintainable code',
-  'Performance-first mindset',
-  'Accessible & responsive',
-  'End-to-end ownership',
-];
-
-const stats = [
-  { value: '5+', label: 'Years of experience', sub: 'Web & mobile', icon: Clock },
-  { value: '200+', label: 'Projects delivered', sub: 'Production-ready', icon: Rocket },
-  { value: '99.9%', label: 'Average uptime', sub: 'Across deploys', icon: ShieldCheck },
-  { value: '<1s', label: 'Page load target', sub: 'Core Web Vitals', icon: Zap },
-];
-
-const focusAreas = ['React & Next.js', 'Flutter & Dart', 'Laravel & Node.js', 'System Architecture'];
-
-export function About() {
+export function About({ about, name, role }: { about: AboutData; name: string; role: string }) {
+  const { traits, stats, focusAreas } = about;
   return (
     <section id="about" className="relative py-24 sm:py-32">
       <div className="w-full px-5 sm:px-8 lg:px-14 xl:px-20">
         <SectionHeading
-          eyebrow="About me"
-          title="Craftsmanship over shortcuts"
-          description="I'm Mostafizur Rahman Maruf — a full-stack developer who treats every pixel and every query like it matters. Because it does."
+          eyebrow={about.eyebrow}
+          title={about.title}
+          description={about.description}
           align="center"
         />
 
@@ -47,22 +34,22 @@ export function About() {
                     <div className="absolute -inset-1.5 -z-10 rounded-2xl bg-gradient-to-br from-violet-300/40 to-violet-100/20 blur-xl" />
                     <div className="h-20 w-20 overflow-hidden rounded-2xl border border-slate-200 shadow-soft sm:h-24 sm:w-24">
                       <img
-                        src="https://images.pexels.com/photos/34803969/pexels-photo-34803969.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
-                        alt="Mostafizur Rahman Maruf"
+                        src={about.avatarUrl}
+                        alt={name}
                         className="h-full w-full object-cover"
                       />
                     </div>
                   </div>
                   <div>
                     <h3 className="font-display text-xl font-bold text-ink-900 sm:text-2xl">
-                      Mostafizur Rahman Maruf
+                      {name}
                     </h3>
                     <p className="mt-0.5 text-sm font-medium text-violet-600 sm:text-base">
-                      Full-Stack Web &amp; Mobile Engineer
+                      {role}
                     </p>
                     <p className="mt-1.5 inline-flex items-center gap-1.5 text-xs font-medium text-ink-500">
                       <MapPin className="h-3.5 w-3.5 text-violet-500" />
-                      Remote · Worldwide
+                      {about.location}
                     </p>
                   </div>
                 </div>
@@ -70,16 +57,9 @@ export function About() {
 
               {/* Bio Copy */}
               <div className="mt-6 space-y-4 text-base leading-relaxed text-ink-700 sm:text-lg">
-                <p>
-                  For the past five years I&apos;ve been building products that people actually use —
-                  from solo-founder MVPs to platforms serving thousands. My sweet spot is the
-                  full stack: a polished Flutter or React UI talking to a carefully designed backend.
-                </p>
-                <p>
-                  I care about the things users never see: clean architecture, type safety,
-                  accessible markup, and deploys that just work. The result is software that
-                  feels fast, reliable, and genuinely pleasant to use.
-                </p>
+                {about.bio.map((paragraph, i) => (
+                  <p key={i}>{paragraph}</p>
+                ))}
               </div>
             </div>
 
@@ -112,7 +92,7 @@ export function About() {
           >
             <div className="grid flex-1 grid-cols-1 gap-4 sm:grid-cols-2">
               {stats.map((card, i) => {
-                const Icon = card.icon;
+                const Icon = getIcon(card.icon);
                 return (
                   <motion.div
                     key={card.label}

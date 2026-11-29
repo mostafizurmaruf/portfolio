@@ -1,0 +1,94 @@
+import { cache } from 'react';
+import { prisma } from './prisma';
+import { defaultAbout, defaultContact } from './defaults';
+import type { AboutData, ContactData, ExperienceItem, Project } from './types';
+import type {
+  About as AboutRow,
+  Contact as ContactRow,
+  Experience as ExperienceRow,
+  Project as ProjectRow,
+} from '@/generated/prisma/client';
+
+const arr = <T>(v: unknown): T[] => (Array.isArray(v) ? (v as T[]) : []);
+
+export function toAbout(row: AboutRow | null): AboutData {
+  if (!row) return defaultAbout;
+  return {
+    eyebrow: row.eyebrow,
+    title: row.title,
+    description: row.description,
+    avatarUrl: row.avatarUrl,
+    location: row.location,
+    bio: arr(row.bio),
+    traits: arr(row.traits),
+    stats: arr(row.stats),
+    focusAreas: arr(row.focusAreas),
+  };
+}
+
+export function toContact(row: ContactRow | null): ContactData {
+  if (!row) return defaultContact;
+  return {
+    email: row.email,
+    whatsapp: row.whatsapp,
+    resumeUrl: row.resumeUrl,
+    location: row.location,
+    socials: arr(row.socials),
+  };
+}
+
+export function toProject(row: ProjectRow): Project {
+  return {
+    id: row.id,
+    slug: row.slug,
+    title: row.title,
+    category: row.category,
+    tagline: row.tagline,
+    year: row.year,
+    cover: row.cover,
+    device: row.device,
+    tech: arr(row.tech),
+    liveUrl: row.liveUrl,
+    description: row.description,
+    challenge: row.challenge,
+    outcome: row.outcome,
+    features: arr(row.features),
+    architecture: row.architecture,
+    role: row.role,
+    duration: row.duration,
+    sortOrder: row.sortOrder,
+  };
+}
+
+export function toExperience(row: ExperienceRow): ExperienceItem {
+  return {
+    id: row.id,
+    role: row.role,
+    company: row.company,
+    location: row.location,
+    period: row.period,
+    current: row.current,
+    logo: row.logo,
+    highlights: arr(row.highlights),
+    tech: arr(row.tech),
+    sortOrder: row.sortOrder,
+  };
+}
+
+const order = [{ sortOrder: 'asc' as const }, { id: 'asc' as const }];
+
+export const getAbout = cache(async () =>
+  toAbout(await prisma.about.findUnique({ where: { id: 1 } })),
+);
+
+export const getContact = cache(async () =>
+  toContact(await prisma.contact.findUnique({ where: { id: 1 } })),
+);
+
+export const getProjects = cache(async () =>
+  (await prisma.project.findMany({ orderBy: order })).map(toProject),
+);
+
+export const getExperiences = cache(async () =>
+  (await prisma.experience.findMany({ orderBy: order })).map(toExperience),
+);

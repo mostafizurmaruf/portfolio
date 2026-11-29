@@ -4,11 +4,11 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUp, ArrowUpRight, FileText, Mail, MapPin, MessageCircle } from 'lucide-react';
-import { navLinks, socials } from '@/data/site';
+import { navLinks } from '@/data/site';
+import { getIcon } from '@/lib/icons';
+import type { ContactData } from '@/lib/types';
 
-const EMAIL = 'mostafizurrahman942@gmail.com';
-
-export function Footer() {
+export function Footer({ contact, name }: { contact: ContactData; name: string }) {
   const [showTop, setShowTop] = useState(false);
 
   useEffect(() => {
@@ -33,15 +33,18 @@ export function Footer() {
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
+            {contact.email && (
             <a
-              href={`mailto:${EMAIL}`}
+              href={`mailto:${contact.email}`}
               className="inline-flex items-center gap-2 rounded-xl bg-violet-600 px-6 py-3.5 text-base font-semibold text-white transition-colors hover:bg-violet-700"
             >
               <Mail className="h-4 w-4" />
               Email Me
             </a>
+            )}
+            {contact.whatsapp && (
             <a
-              href="https://wa.me/8801609081623"
+              href={`https://wa.me/${contact.whatsapp}`}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-6 py-3.5 text-base font-medium text-ink-800 transition-colors hover:border-slate-300 hover:bg-slate-100"
@@ -49,8 +52,10 @@ export function Footer() {
               <MessageCircle className="h-4 w-4 text-emerald-600" />
               WhatsApp
             </a>
+            )}
+            {contact.resumeUrl && (
             <a
-              href="/summary.pdf"
+              href={contact.resumeUrl}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-6 py-3.5 text-base font-medium text-ink-800 transition-colors hover:border-slate-300 hover:bg-slate-100"
@@ -59,6 +64,7 @@ export function Footer() {
               Resume
               <ArrowUpRight className="h-4 w-4 text-ink-400" />
             </a>
+            )}
           </div>
         </div>
       </div>
@@ -87,7 +93,7 @@ export function Footer() {
             </p>
             <div className="mt-5 flex items-center gap-2 text-base text-ink-500">
               <MapPin className="h-4 w-4 text-violet-600" />
-              Remote · Worldwide
+              {contact.location}
             </div>
           </div>
 
@@ -114,8 +120,8 @@ export function Footer() {
               Connect
             </h4>
             <ul className="mt-4 space-y-3">
-              {socials.map((social) => {
-                const Icon = social.icon;
+              {contact.socials.map((social) => {
+                const Icon = getIcon(social.icon);
                 return (
                   <li key={social.label}>
                     <a
@@ -137,7 +143,7 @@ export function Footer() {
         {/* Copyright Row */}
         <div className="flex flex-col items-center justify-between gap-3 border-t border-slate-200 pt-6 sm:flex-row">
           <p className="text-sm text-ink-500 sm:text-base">
-            © {new Date().getFullYear()} Mostafizur Rahman Maruf. All rights reserved.
+            © {new Date().getFullYear()} {name}. All rights reserved.
           </p>
           <p className="text-sm text-ink-500 sm:text-base">Built with React &amp; Next.js</p>
         </div>

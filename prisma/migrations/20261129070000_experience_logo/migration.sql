@@ -1,0 +1,2 @@
+-- AlterTable
+ALTER TABLE `Experience` ADD COLUMN `logo` VARCHAR(1024) NOT NULL DEFAULT '';

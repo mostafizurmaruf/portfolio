@@ -2,10 +2,10 @@
 import { useRef } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import { Briefcase, Calendar, MapPin } from 'lucide-react';
-import { experiences } from '@/data/experience';
+import type { ExperienceItem } from '@/lib/types';
 import { SectionHeading } from '@/components/SectionHeading';
 
-export function Experience() {
+export function Experience({ experiences }: { experiences: ExperienceItem[] }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -46,7 +46,7 @@ export function Experience() {
               const isLeft = i % 2 === 0;
               return (
                 <div
-                  key={`${exp.company}-${exp.period}`}
+                  key={exp.id ?? `${exp.company}-${exp.period}`}
                   className="relative grid grid-cols-1 items-center lg:grid-cols-2 lg:gap-14"
                 >
                   {/* Timeline "0" node */}
@@ -75,13 +75,36 @@ export function Experience() {
                     }`}
                   />
 
+                  {/* Company logo — fills the empty side of the timeline on desktop */}
+                  {exp.logo && (
+                    <motion.div
+                      initial={{ opacity: 0, x: isLeft ? 28 : -28 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true, margin: '-80px' }}
+                      transition={{ duration: 0.65, delay: 0.16, ease: [0.16, 1, 0.3, 1] as const }}
+                      className={`hidden lg:row-start-1 lg:flex ${
+                        isLeft ? 'lg:col-start-2 lg:justify-start' : 'lg:col-start-1 lg:justify-end'
+                      }`}
+                    >
+                      <div className="flex h-24 min-w-24 items-center justify-center rounded-2xl border border-slate-200/80 bg-white px-6 shadow-soft">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={exp.logo}
+                          alt={`${exp.company} logo`}
+                          loading="lazy"
+                          className="h-12 w-auto max-w-[200px] object-contain"
+                        />
+                      </div>
+                    </motion.div>
+                  )}
+
                   {/* Card */}
                   <motion.article
                     initial={{ opacity: 0, x: isLeft ? -28 : 28, y: 12 }}
                     whileInView={{ opacity: 1, x: 0, y: 0 }}
                     viewport={{ once: true, margin: '-80px' }}
                     transition={{ duration: 0.65, delay: 0.08, ease: [0.16, 1, 0.3, 1] as const }}
-                    className={`group relative ml-12 rounded-3xl border border-slate-200/80 bg-white p-6 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-violet-300 hover:shadow-card-hover sm:p-7 lg:ml-0 ${
+                    className={`group relative ml-12 rounded-3xl border border-slate-200/80 bg-white p-6 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-violet-300 hover:shadow-card-hover sm:p-7 lg:row-start-1 lg:ml-0 ${
                       isLeft ? 'lg:col-start-1' : 'lg:col-start-2'
                     }`}
                   >
@@ -98,6 +121,17 @@ export function Experience() {
                         </span>
                       )}
                     </div>
+
+                    {/* Mobile/tablet: there's no empty side, so the logo sits above the role */}
+                    {exp.logo && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={exp.logo}
+                        alt={`${exp.company} logo`}
+                        loading="lazy"
+                        className="mt-4 h-9 w-auto max-w-[160px] object-contain lg:hidden"
+                      />
+                    )}
 
                     {/* Role & Company */}
                     <h3 className="mt-4 font-display text-xl font-bold tracking-tight text-ink-900 transition-colors group-hover:text-violet-700 sm:text-2xl xl:text-[1.65rem]">
