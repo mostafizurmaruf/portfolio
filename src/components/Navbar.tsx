@@ -108,7 +108,7 @@ export function Navbar() {
               href="/#contact"
               className="hidden items-center gap-1.5 rounded-xl bg-gradient-to-br from-violet-600 to-violet-500 px-4 py-2.5 text-sm font-semibold text-white shadow-glow-violet transition-transform hover:scale-[1.03] active:scale-95 sm:flex lg:text-base"
             >
-              Get in Touch
+              Let&apos;s Talk
               <ArrowUpRight className="h-4 w-4" />
             </Link>
             <button
@@ -177,7 +177,7 @@ export function Navbar() {
                 onClick={() => setOpen(false)}
                 className="mt-auto flex items-center justify-center gap-2 rounded-xl bg-gradient-to-br from-violet-600 to-violet-500 px-4 py-3.5 text-base font-semibold text-white shadow-glow-violet"
               >
-                Get in Touch
+                Let&apos;s Talk
                 <ArrowUpRight className="h-5 w-5" />
               </Link>
             </motion.aside>

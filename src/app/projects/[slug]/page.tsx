@@ -45,7 +45,6 @@ export default async function ProjectPage({
   }
 
   const project = projects[index];
-  const prevProject = projects[(index - 1 + projects.length) % projects.length];
   const nextProject = projects[(index + 1) % projects.length];
 
   return (
@@ -54,7 +53,6 @@ export default async function ProjectPage({
       <Navbar />
       <ProjectDetailView
         project={project}
-        prevProject={prevProject}
         nextProject={nextProject}
       />
       <Footer />
