@@ -7,7 +7,8 @@ import { Experience } from '@/components/Experience';
 import { About } from '@/components/About';
 import { Footer } from '@/components/Footer';
 import { getAbout, getContact, getExperiences, getProjects } from '@/lib/data';
-import { owner } from '@/data/site';
+import { owner, siteDescription, siteUrl } from '@/data/site';
+import { JsonLd } from '@/lib/json-ld';
 
 // Content is edited from /settings, so render from the database on each request.
 export const dynamic = 'force-dynamic';
@@ -20,8 +21,22 @@ export default async function Home() {
     getContact(),
   ]);
 
+  const personLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: owner.name,
+    jobTitle: owner.role,
+    description: siteDescription,
+    url: siteUrl,
+    image: about.avatarUrl ? new URL(about.avatarUrl, siteUrl).toString() : undefined,
+    email: contact.email ? `mailto:${contact.email}` : undefined,
+    address: contact.location ? { '@type': 'PostalAddress', addressLocality: contact.location } : undefined,
+    sameAs: contact.socials.map((s) => s.href).filter((href) => /^https?:\/\//.test(href)),
+  };
+
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-white">
+      <JsonLd data={personLd} />
       <AmbientBackground />
       <Navbar />
       <main>
