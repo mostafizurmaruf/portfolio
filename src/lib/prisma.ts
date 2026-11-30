@@ -20,10 +20,19 @@ function createClient() {
   return new PrismaClient({ adapter });
 }
 
-const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };
+const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient; prismaClass?: typeof PrismaClient };
 
 function getClient() {
-  if (!globalForPrisma.prisma) globalForPrisma.prisma = createClient();
+  // After `prisma generate` the dev server hot-reloads a new PrismaClient
+  // class; drop the cached instance built from the old one so new models work.
+  if (globalForPrisma.prisma && globalForPrisma.prismaClass !== PrismaClient) {
+    void globalForPrisma.prisma.$disconnect().catch(() => {});
+    globalForPrisma.prisma = undefined;
+  }
+  if (!globalForPrisma.prisma) {
+    globalForPrisma.prisma = createClient();
+    globalForPrisma.prismaClass = PrismaClient;
+  }
   return globalForPrisma.prisma;
 }
 

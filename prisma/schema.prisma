@@ -108,3 +108,80 @@ model Upload {
   data      Bytes    @db.LongBlob
   createdAt DateTime @default(now())
 }
+
+// ─── Support inbox ────────────────────────────────────────────────────────────
+// One inbox per Envato buyer. Every purchase code the buyer verifies is linked
+// to that same inbox as a SupportLicense.
+
+enum SupportStatus {
+  open
+  solved
+}
+
+enum SupportSender {
+  customer
+  admin
+  system
+}
+
+model SupportCustomer {
+  id                Int              @id @default(autoincrement())
+  envatoUsername    String           @unique
+  email             String // latest email the buyer gave; used for notifications
+  status            SupportStatus    @default(open)
+  lastMessageAt     DateTime?
+  adminReadAt       DateTime? // admin opened the inbox
+  customerReadAt    DateTime? // customer opened the inbox
+  adminEmailedAt    DateTime? // last "new message" email sent to the admin
+  customerEmailedAt DateTime? // last "new reply" email sent to the customer
+  licenses          SupportLicense[]
+  messages          SupportMessage[]
+  sessions          SupportSession[]
+  createdAt         DateTime         @default(now())
+  updatedAt         DateTime         @updatedAt
+
+  @@index([status, lastMessageAt])
+}
+
+model SupportLicense {
+  id             Int              @id @default(autoincrement())
+  codeHash       String           @unique // SHA-256 of the purchase code; the code itself is never stored
+  codeLast4      String           @db.VarChar(4)
+  customerId     Int
+  customer       SupportCustomer  @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  itemId         Int
+  itemName       String
+  license        String // "Regular License" / "Extended License"
+  soldAt         DateTime
+  supportedUntil DateTime?
+  verifiedAt     DateTime // last successful check against the Envato API
+  messages       SupportMessage[]
+  createdAt      DateTime         @default(now())
+
+  @@index([customerId])
+}
+
+model SupportMessage {
+  id            Int             @id @default(autoincrement())
+  customerId    Int
+  customer      SupportCustomer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  sender        SupportSender
+  body          String          @db.Text
+  licenseId     Int? // which item the message is about (optional)
+  license       SupportLicense? @relation(fields: [licenseId], references: [id], onDelete: SetNull)
+  attachmentUrl String          @default("") @db.VarChar(1024)
+  createdAt     DateTime        @default(now())
+
+  @@index([customerId, id])
+}
+
+// Customer logins: a random cookie token (or e-mailed link token); only its SHA-256 is stored.
+model SupportSession {
+  id         String          @id
+  customerId Int
+  customer   SupportCustomer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  expiresAt  DateTime
+  createdAt  DateTime        @default(now())
+
+  @@index([customerId])
+}

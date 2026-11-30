@@ -1,5 +1,5 @@
 'use client';
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import {
@@ -9,6 +9,7 @@ import {
   FolderGit2,
   KeyRound,
   LayoutDashboard,
+  LifeBuoy,
   LogOut,
   Mail,
   Menu,
@@ -34,6 +35,10 @@ const groups: { title: string; items: NavItem[] }[] = [
     ],
   },
   {
+    title: 'Customers',
+    items: [{ href: '/settings/support', label: 'Support', icon: LifeBuoy }],
+  },
+  {
     title: 'Settings',
     items: [{ href: '/settings/account', label: 'Account', icon: KeyRound }],
   },
@@ -47,7 +52,7 @@ const isActive = (pathname: string, href: string) =>
 function breadcrumb(pathname: string) {
   const item = [...allItems].reverse().find((i) => isActive(pathname, i.href)) ?? allItems[0];
   const rest = pathname.slice(item.href.length).split('/').filter(Boolean);
-  const sub = rest[0] === 'new' ? 'New' : rest.length ? 'Edit' : null;
+  const sub = rest[0] === 'new' ? 'New' : rest.length ? (item.href === '/settings/support' ? 'Conversation' : 'Edit') : null;
   return { section: item, sub };
 }
 
@@ -59,6 +64,7 @@ export function AdminShell({ email, children }: { email: string; children: React
   const open = openOn === pathname;
   const setOpen = (v: boolean) => setOpenOn(v ? pathname : null);
   const { section, sub } = breadcrumb(pathname);
+  const unread = useSupportUnread(pathname);
 
   async function logout() {
     await fetch('/api/auth/logout', { method: 'POST' });
@@ -125,6 +131,11 @@ export function AdminShell({ email, children }: { email: string; children: React
                       >
                         <Icon className={`h-[18px] w-[18px] ${active ? 'text-violet-600' : 'text-ink-400'}`} />
                         {label}
+                        {href === '/settings/support' && unread > 0 && (
+                          <span className="ml-auto rounded-full bg-rose-500 px-1.5 py-0.5 text-[11px] font-semibold leading-none text-white">
+                            {unread > 99 ? '99+' : unread}
+                          </span>
+                        )}
                       </Link>
                     </li>
                   );
@@ -213,4 +224,28 @@ export function AdminShell({ email, children }: { email: string; children: React
       </div>
     </div>
   );
+}
+
+/** Unread support inbox count for the sidebar badge; refreshed every 30s and on navigation. */
+function useSupportUnread(pathname: string) {
+  const [unread, setUnread] = useState(0);
+  useEffect(() => {
+    let cancelled = false;
+    const load = async () => {
+      if (document.visibilityState !== 'visible') return;
+      try {
+        const res = await fetch('/api/support/admin/unread', { cache: 'no-store' });
+        if (res.ok && !cancelled) setUnread((await res.json()).unread);
+      } catch {
+        // ignore; next tick retries
+      }
+    };
+    load();
+    const timer = setInterval(load, 30000);
+    return () => {
+      cancelled = true;
+      clearInterval(timer);
+    };
+  }, [pathname]);
+  return unread;
 }
