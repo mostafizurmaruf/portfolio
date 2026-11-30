@@ -4,7 +4,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUp, ArrowUpRight, FileText, Mail, MapPin, MessageCircle } from 'lucide-react';
-import { navLinks } from '@/data/site';
 import { getIcon } from '@/lib/icons';
 import type { ContactData } from '@/lib/types';
 
@@ -71,8 +70,8 @@ export function Footer({ contact, name }: { contact: ContactData; name: string }
 
       <div className="w-full px-5 pb-14 sm:px-8 lg:px-14 xl:px-20">
         {/* Classic Footer Columns */}
-        <div className="grid grid-cols-1 gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="lg:col-span-2">
+        <div className="grid grid-cols-1 gap-10 py-12 lg:grid-cols-2 lg:gap-16">
+          <div>
             <Link href="/" className="inline-flex items-center gap-3">
               <span className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-xl border border-slate-200">
                 <Image
@@ -99,44 +98,29 @@ export function Footer({ contact, name }: { contact: ContactData; name: string }
 
           <div>
             <h4 className="font-display text-base font-semibold uppercase tracking-wider text-ink-900 sm:text-lg">
-              Navigation
-            </h4>
-            <ul className="mt-4 space-y-3">
-              {navLinks.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-base text-ink-600 transition-colors hover:text-violet-700 sm:text-lg"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="font-display text-base font-semibold uppercase tracking-wider text-ink-900 sm:text-lg">
               Connect
             </h4>
-            <ul className="mt-4 space-y-3">
+            <div className="mt-4 flex flex-wrap gap-3">
               {contact.socials.map((social) => {
                 const Icon = getIcon(social.icon);
                 return (
-                  <li key={social.label}>
-                    <a
-                      href={social.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-2.5 text-base text-ink-600 transition-colors hover:text-violet-700 sm:text-lg"
-                    >
-                      <Icon className="h-5 w-5 text-ink-400" />
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group flex h-20 w-20 flex-col items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white p-2 text-center transition-colors hover:border-violet-300 hover:bg-violet-50/60 sm:h-24 sm:w-24"
+                  >
+                    <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-violet-600 text-white transition-colors group-hover:bg-violet-700">
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <span className="w-full truncate text-xs font-medium text-ink-700 transition-colors group-hover:text-violet-700 sm:text-sm">
                       {social.label}
-                    </a>
-                  </li>
+                    </span>
+                  </a>
                 );
               })}
-            </ul>
+            </div>
           </div>
         </div>
 
