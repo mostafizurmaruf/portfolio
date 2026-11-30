@@ -34,6 +34,12 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
+  /* Lenis is disabled under reduced motion; keep anchor jumps clear of the fixed header */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-padding-top: 80px;
+    }
+  }
   body {
     @apply bg-white text-ink-900 font-sans antialiased;
   }
