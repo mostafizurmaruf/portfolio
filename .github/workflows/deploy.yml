@@ -44,7 +44,14 @@ jobs:
           mkdir -p ~/.ssh
           printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
-          ssh-keyscan -p "$SSH_PORT" "$SSH_HOST" >> ~/.ssh/known_hosts
+          if ! ssh-keygen -y -P '' -f ~/.ssh/deploy_key > /dev/null 2>&1; then
+            echo "::error::SSH_KEY is not a usable private key (passphrase-protected or malformed). Remove the passphrase: ssh-keygen -p -f <keyfile>"
+            exit 1
+          fi
+          if ! ssh-keyscan -T 15 -p "$SSH_PORT" "$SSH_HOST" >> ~/.ssh/known_hosts; then
+            echo "::error::Could not reach SSH at host '$SSH_HOST' port '$SSH_PORT' (wrong host/port, or the server firewall blocks GitHub)."
+            exit 1
+          fi
           cat >> ~/.ssh/config <<EOF
           Host cpanel
             HostName $SSH_HOST
