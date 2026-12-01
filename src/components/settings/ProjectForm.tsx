@@ -38,7 +38,7 @@ export function ProjectForm({ initial }: { initial?: Project }) {
   const { submit, saving, error, fieldErrors: fe } = useSubmit<Project>(
     isNew ? '/api/projects' : `/api/projects/${initial!.id}`,
     isNew ? 'POST' : 'PUT',
-    isNew ? '/settings/projects' : undefined,
+    '/settings/projects',
   );
   const set = <K extends keyof Project>(k: K, v: Project[K]) => setD((p) => ({ ...p, [k]: v }));
 

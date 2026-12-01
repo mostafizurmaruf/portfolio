@@ -22,7 +22,7 @@ export function ExperienceForm({ initial }: { initial?: ExperienceItem }) {
   const { submit, saving, error, fieldErrors: fe } = useSubmit<ExperienceItem>(
     isNew ? '/api/experiences' : `/api/experiences/${initial!.id}`,
     isNew ? 'POST' : 'PUT',
-    isNew ? '/settings/experience' : undefined,
+    '/settings/experience',
   );
   const set = <K extends keyof ExperienceItem>(k: K, v: ExperienceItem[K]) => setD((p) => ({ ...p, [k]: v }));
 
