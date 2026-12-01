@@ -10,7 +10,7 @@ export function AccountForm({ email: initialEmail }: { email: string }) {
   const [newPassword, setNewPassword] = useState('');
   const [confirm, setConfirm] = useState('');
   const [mismatch, setMismatch] = useState(false);
-  const { submit, saving, saved, error, fieldErrors: fe } = useSubmit<Payload>('/api/account', 'PUT');
+  const { submit, saving, error, fieldErrors: fe } = useSubmit<Payload>('/api/account', 'PUT');
 
   return (
     <form
@@ -56,7 +56,7 @@ export function AccountForm({ email: initialEmail }: { email: string }) {
         </Field>
       </Section>
 
-      <SaveBar saving={saving} saved={saved} error={mismatch ? null : error} />
+      <SaveBar saving={saving} error={mismatch ? null : error} />
     </form>
   );
 }

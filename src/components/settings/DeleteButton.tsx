@@ -2,10 +2,12 @@
 import { useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { AlertTriangle, Trash2 } from 'lucide-react';
+import { useToast } from './Toaster';
 
 /** Delete button with an in-page confirmation dialog (native <dialog>, no animation). */
 export function DeleteButton({ url, name }: { url: string; name: string }) {
   const router = useRouter();
+  const toast = useToast();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -34,6 +36,7 @@ export function DeleteButton({ url, name }: { url: string; name: string }) {
         return;
       }
       dialogRef.current?.close();
+      toast('Deleted successfully');
       router.refresh();
     } catch {
       setError('Network error. Please try again.');

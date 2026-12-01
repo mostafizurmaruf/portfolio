@@ -6,7 +6,7 @@ import { Field, RowsInput, SaveBar, Section, TextInput, useSubmit } from './fiel
 
 export function ContactForm({ initial }: { initial: ContactData }) {
   const [d, setD] = useState(initial);
-  const { submit, saving, saved, error, fieldErrors: fe } = useSubmit<ContactData>('/api/contact', 'PUT');
+  const { submit, saving, error, fieldErrors: fe } = useSubmit<ContactData>('/api/contact', 'PUT');
   const set = <K extends keyof ContactData>(k: K, v: ContactData[K]) => setD((p) => ({ ...p, [k]: v }));
 
   return (
@@ -48,7 +48,7 @@ export function ContactForm({ initial }: { initial: ContactData }) {
         </Field>
       </Section>
 
-      <SaveBar saving={saving} saved={saved} error={error} />
+      <SaveBar saving={saving} error={error} />
     </form>
   );
 }

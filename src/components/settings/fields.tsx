@@ -1,8 +1,9 @@
 'use client';
 import { useState, type ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
-import { ArrowDown, ArrowUp, Check, Plus, Trash2 } from 'lucide-react';
+import { ArrowDown, ArrowUp, Plus, Trash2 } from 'lucide-react';
 import { iconNames } from '@/lib/icons';
+import { useToast } from './Toaster';
 
 export type FieldErrors = Record<string, string[] | undefined>;
 
@@ -191,14 +192,13 @@ function IconBtn({
 /** Sends JSON to the API and tracks saving / error / field-error state. */
 export function useSubmit<T>(url: string, method: 'POST' | 'PUT') {
   const router = useRouter();
+  const toast = useToast();
   const [saving, setSaving] = useState(false);
-  const [saved, setSaved] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
 
   async function submit(data: T): Promise<unknown | null> {
     setSaving(true);
-    setSaved(false);
     setError(null);
     setFieldErrors({});
     try {
@@ -217,7 +217,7 @@ export function useSubmit<T>(url: string, method: 'POST' | 'PUT') {
         setFieldErrors(body.details ?? {});
         return null;
       }
-      setSaved(true);
+      toast(method === 'POST' ? 'Created successfully' : 'Changes saved');
       router.refresh();
       return body;
     } catch {
@@ -228,18 +228,13 @@ export function useSubmit<T>(url: string, method: 'POST' | 'PUT') {
     }
   }
 
-  return { submit, saving, saved, error, fieldErrors };
+  return { submit, saving, error, fieldErrors };
 }
 
-export function SaveBar({ saving, saved, error, label = 'Save changes' }: { saving: boolean; saved: boolean; error: string | null; label?: string }) {
+export function SaveBar({ saving, error, label = 'Save changes' }: { saving: boolean; error: string | null; label?: string }) {
   return (
     <div className="sticky bottom-0 z-10 flex flex-wrap items-center justify-end gap-3 rounded-xl border border-slate-200 bg-white px-5 py-3">
       {error && <p className="mr-auto text-sm font-medium text-red-600">{error}</p>}
-      {saved && !error && (
-        <p className="mr-auto inline-flex items-center gap-1.5 text-sm font-medium text-emerald-600">
-          <Check className="h-4 w-4" /> Saved
-        </p>
-      )}
       <button
         type="submit"
         disabled={saving}

@@ -37,7 +37,7 @@ export function ProjectForm({ initial }: { initial?: Project }) {
     const start = initial ?? emptyProject;
     return start.slug !== '' && start.slug !== slugify(start.title);
   });
-  const { submit, saving, saved, error, fieldErrors: fe } = useSubmit<Project>(
+  const { submit, saving, error, fieldErrors: fe } = useSubmit<Project>(
     isNew ? '/api/projects' : `/api/projects/${initial!.id}`,
     isNew ? 'POST' : 'PUT',
   );
@@ -132,7 +132,7 @@ export function ProjectForm({ initial }: { initial?: Project }) {
         </Field>
       </Section>
 
-      <SaveBar saving={saving} saved={saved} error={error} label={isNew ? 'Create project' : 'Save changes'} />
+      <SaveBar saving={saving} error={error} label={isNew ? 'Create project' : 'Save changes'} />
     </form>
   );
 }

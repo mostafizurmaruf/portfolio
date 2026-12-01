@@ -6,7 +6,7 @@ import { Field, LinesInput, RowsInput, SaveBar, Section, TextArea, TextInput, us
 
 export function AboutForm({ initial }: { initial: AboutData }) {
   const [d, setD] = useState(initial);
-  const { submit, saving, saved, error, fieldErrors: fe } = useSubmit<AboutData>('/api/about', 'PUT');
+  const { submit, saving, error, fieldErrors: fe } = useSubmit<AboutData>('/api/about', 'PUT');
   const set = <K extends keyof AboutData>(k: K, v: AboutData[K]) => setD((p) => ({ ...p, [k]: v }));
 
   return (
@@ -66,7 +66,7 @@ export function AboutForm({ initial }: { initial: AboutData }) {
         </Field>
       </Section>
 
-      <SaveBar saving={saving} saved={saved} error={error} />
+      <SaveBar saving={saving} error={error} />
     </form>
   );
 }

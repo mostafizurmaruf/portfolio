@@ -21,7 +21,7 @@ export function ExperienceForm({ initial }: { initial?: ExperienceItem }) {
   const router = useRouter();
   const isNew = !initial?.id;
   const [d, setD] = useState<ExperienceItem>(initial ?? emptyExperience);
-  const { submit, saving, saved, error, fieldErrors: fe } = useSubmit<ExperienceItem>(
+  const { submit, saving, error, fieldErrors: fe } = useSubmit<ExperienceItem>(
     isNew ? '/api/experiences' : `/api/experiences/${initial!.id}`,
     isNew ? 'POST' : 'PUT',
   );
@@ -80,7 +80,7 @@ export function ExperienceForm({ initial }: { initial?: ExperienceItem }) {
         </Field>
       </Section>
 
-      <SaveBar saving={saving} saved={saved} error={error} label={isNew ? 'Add experience' : 'Save changes'} />
+      <SaveBar saving={saving} error={error} label={isNew ? 'Add experience' : 'Save changes'} />
     </form>
   );
 }

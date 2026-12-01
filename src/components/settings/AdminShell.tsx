@@ -17,6 +17,7 @@ import {
   X,
   type LucideIcon,
 } from 'lucide-react';
+import { ToastProvider } from './Toaster';
 
 type NavItem = { href: string; label: string; icon: LucideIcon };
 
@@ -75,6 +76,7 @@ export function AdminShell({ email, children }: { email: string; children: React
   const initial = email.charAt(0).toUpperCase() || 'A';
 
   return (
+    <ToastProvider>
     <div className="min-h-screen bg-slate-100/70 text-ink-900">
       {/* Mobile backdrop */}
       {open && (
@@ -223,6 +225,7 @@ export function AdminShell({ email, children }: { email: string; children: React
         <main className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8">{children}</main>
       </div>
     </div>
+    </ToastProvider>
   );
 }
 
