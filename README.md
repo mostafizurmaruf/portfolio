@@ -20,6 +20,28 @@ npm run dev
 
 In production run `npm run db:deploy` instead of `db:migrate`.
 
+## Deploy (cPanel, automatic)
+
+Every push to `main` runs `.github/workflows/deploy.yml`: it builds on GitHub, runs
+`prisma migrate deploy` through an SSH tunnel, rsyncs `.next/standalone/` to the server
+and restarts the app (`tmp/restart.txt`).
+
+One-time server setup (cPanel → **Setup Node.js App**): Node 20.9+, production mode,
+application root = `APP_DIR`, startup file `server.js`, and add the env vars from
+`.env.example` there. Don't use "Run NPM Install" — the build ships its own `node_modules`.
+
+GitHub → Settings → Secrets and variables → Actions:
+
+| Name | Kind | Value |
+| --- | --- | --- |
+| `SSH_HOST` | secret | server hostname |
+| `SSH_PORT` | secret | SSH port (often `22` or `21098`) |
+| `SSH_USER` | secret | cPanel username |
+| `SSH_KEY` | secret | private key whose public key is authorized in cPanel → SSH Access |
+| `APP_DIR` | secret | absolute app root, e.g. `/home/user/portfolio` |
+| `DEPLOY_DATABASE_URL` | secret | production DB via the tunnel: `mysql://dbuser:pass@127.0.0.1:3307/dbname` |
+| `NEXT_PUBLIC_SITE_URL` | variable | e.g. `https://example.com` |
+
 ## REST API
 
 `GET` endpoints are public; every write needs the admin session cookie
