@@ -14,9 +14,11 @@ export default function SupportLayout({ children }: { children: React.ReactNode 
     <div className="flex min-h-screen flex-col bg-slate-100/70 text-ink-900">
       <header className="sticky top-0 z-20 border-b border-slate-200 bg-white">
         <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-3 px-4 sm:px-6 lg:px-8">
-          <Link href="/support" className="flex items-center gap-2.5">
+          <Link href="/" className="flex items-center gap-2.5">
             <Image src="/logo.png" alt="" width={32} height={32} className="rounded-lg" />
-            <span className="font-display text-base font-semibold">Support Center</span>
+            <span className="font-display text-base font-semibold tracking-tight">
+              mostafizur<span className="text-violet-600">maruf</span>
+            </span>
           </Link>
           <Link href="/" className="ml-auto inline-flex items-center gap-1 text-sm font-medium text-ink-500 hover:text-ink-900">
             Main website <ArrowUpRight className="h-4 w-4" />
