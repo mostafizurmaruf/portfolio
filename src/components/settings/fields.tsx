@@ -189,8 +189,11 @@ function IconBtn({
   );
 }
 
-/** Sends JSON to the API and tracks saving / error / field-error state. */
-export function useSubmit<T>(url: string, method: 'POST' | 'PUT') {
+/**
+ * Sends JSON to the API and tracks saving / error / field-error state.
+ * With `redirectTo`, navigates there on success instead of refreshing the current page.
+ */
+export function useSubmit<T>(url: string, method: 'POST' | 'PUT', redirectTo?: string) {
   const router = useRouter();
   const toast = useToast();
   const [saving, setSaving] = useState(false);
@@ -218,7 +221,8 @@ export function useSubmit<T>(url: string, method: 'POST' | 'PUT') {
         return null;
       }
       toast(method === 'POST' ? 'Created successfully' : 'Changes saved');
-      router.refresh();
+      if (redirectTo) router.push(redirectTo);
+      else router.refresh();
       return body;
     } catch {
       setError('Network error');

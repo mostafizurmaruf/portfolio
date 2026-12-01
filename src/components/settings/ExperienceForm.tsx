@@ -1,6 +1,5 @@
 'use client';
 import { useState } from 'react';
-import { useRouter } from 'next/navigation';
 import type { ExperienceItem } from '@/lib/types';
 import { ImageUpload } from './ImageUpload';
 import { Field, LinesInput, SaveBar, Section, TextInput, useSubmit } from './fields';
@@ -18,12 +17,12 @@ const emptyExperience: ExperienceItem = {
 };
 
 export function ExperienceForm({ initial }: { initial?: ExperienceItem }) {
-  const router = useRouter();
   const isNew = !initial?.id;
   const [d, setD] = useState<ExperienceItem>(initial ?? emptyExperience);
   const { submit, saving, error, fieldErrors: fe } = useSubmit<ExperienceItem>(
     isNew ? '/api/experiences' : `/api/experiences/${initial!.id}`,
     isNew ? 'POST' : 'PUT',
+    isNew ? '/settings/experience' : undefined,
   );
   const set = <K extends keyof ExperienceItem>(k: K, v: ExperienceItem[K]) => setD((p) => ({ ...p, [k]: v }));
 
@@ -32,8 +31,7 @@ export function ExperienceForm({ initial }: { initial?: ExperienceItem }) {
       className="space-y-6"
       onSubmit={async (e) => {
         e.preventDefault();
-        const res = await submit(d);
-        if (res && isNew) router.push('/settings/experience');
+        await submit(d);
       }}
     >
       <Section title="Position">

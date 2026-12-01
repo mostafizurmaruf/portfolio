@@ -1,6 +1,5 @@
 'use client';
 import { useState } from 'react';
-import { useRouter } from 'next/navigation';
 import type { Project } from '@/lib/types';
 import { ImageUpload } from './ImageUpload';
 import { Field, LinesInput, SaveBar, Section, Select, TextArea, TextInput, useSubmit } from './fields';
@@ -29,7 +28,6 @@ const slugify = (s: string) =>
   s.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 
 export function ProjectForm({ initial }: { initial?: Project }) {
-  const router = useRouter();
   const isNew = !initial?.id;
   const [d, setD] = useState<Project>(initial ?? emptyProject);
   // Slug follows the title until it's edited by hand (clearing it re-enables auto)
@@ -40,6 +38,7 @@ export function ProjectForm({ initial }: { initial?: Project }) {
   const { submit, saving, error, fieldErrors: fe } = useSubmit<Project>(
     isNew ? '/api/projects' : `/api/projects/${initial!.id}`,
     isNew ? 'POST' : 'PUT',
+    isNew ? '/settings/projects' : undefined,
   );
   const set = <K extends keyof Project>(k: K, v: Project[K]) => setD((p) => ({ ...p, [k]: v }));
 
@@ -48,8 +47,7 @@ export function ProjectForm({ initial }: { initial?: Project }) {
       className="space-y-6"
       onSubmit={async (e) => {
         e.preventDefault();
-        const res = await submit(d);
-        if (res && isNew) router.push('/settings/projects');
+        await submit(d);
       }}
     >
       <Section title="Basics">
