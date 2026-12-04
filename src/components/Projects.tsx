@@ -22,11 +22,11 @@ export function Projects({ projects }: { projects: Project[] }) {
       {/* Ambient dark-mode violet glows */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -right-40 top-20 h-[34rem] w-[34rem] rounded-full bg-violet-600/20 blur-[140px]"
+        className="pointer-events-none absolute -right-40 top-20 h-[34rem] w-[34rem] rounded-full bg-violet-600/20 blur-[80px] md:blur-[140px]"
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute -left-40 bottom-20 h-[30rem] w-[30rem] rounded-full bg-indigo-600/15 blur-[140px]"
+        className="pointer-events-none absolute -left-40 bottom-20 h-[30rem] w-[30rem] rounded-full bg-indigo-600/15 blur-[80px] md:blur-[140px]"
       />
 
       {/* Top bold typographic design marquee */}

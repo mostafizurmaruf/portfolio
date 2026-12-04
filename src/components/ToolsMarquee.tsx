@@ -22,7 +22,7 @@ export function ToolsMarquee() {
             {items.map((tech, i) => (
               <div
                 key={`${tech.name}-${i}`}
-                className="flex items-center gap-2.5 rounded-xl border border-slate-200/90 bg-white/90 px-4 py-2.5 shadow-soft backdrop-blur transition-colors hover:border-violet-200"
+                className="flex items-center gap-2.5 rounded-xl border border-slate-200/90 bg-white/95 px-4 py-2.5 shadow-soft transition-colors hover:border-violet-200"
               >
                 <img src={tech.icon} alt={tech.name} className="h-6 w-6 object-contain" />
                 <span className="whitespace-nowrap font-display text-sm font-semibold text-ink-900">

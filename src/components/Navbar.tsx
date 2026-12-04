@@ -58,7 +58,7 @@ export function Navbar() {
         <div
           className={`flex w-full items-center justify-between border-b px-5 transition-all duration-300 sm:px-8 lg:px-14 xl:px-20 ${
             scrolled
-              ? 'border-slate-200/70 bg-white/80 py-3.5 shadow-soft backdrop-blur-xl'
+              ? 'border-slate-200/70 bg-white/95 py-3.5 shadow-soft md:bg-white/80 md:backdrop-blur-xl'
               : 'border-transparent bg-transparent py-5'
           }`}
         >

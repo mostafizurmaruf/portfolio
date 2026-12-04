@@ -90,7 +90,7 @@ export function About({ about, name, role }: { about: AboutData; name: string; r
             transition={{ duration: 0.65, delay: 0.08, ease: [0.16, 1, 0.3, 1] as const }}
             className="flex flex-col justify-between gap-5 lg:col-span-5"
           >
-            <div className="grid flex-1 grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="grid flex-1 grid-cols-2 gap-3 sm:gap-4">
               {stats.map((card, i) => {
                 const Icon = getIcon(card.icon);
                 return (
@@ -100,16 +100,16 @@ export function About({ about, name, role }: { about: AboutData; name: string; r
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: '-40px' }}
                     transition={{ duration: 0.5, delay: i * 0.07, ease: [0.16, 1, 0.3, 1] as const }}
-                    className="flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-white p-6 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-violet-200 hover:shadow-card-hover"
+                    className="flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-white p-4 shadow-soft sm:p-6 transition-all duration-300 hover:-translate-y-1 hover:border-violet-200 hover:shadow-card-hover"
                   >
-                    <div className="flex items-center justify-between">
-                      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-50 text-violet-600">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="flex h-9 w-9 shrink-0 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-violet-50 text-violet-600">
                         <Icon className="h-5 w-5" />
                       </span>
-                      <span className="text-xs font-medium text-ink-400">{card.sub}</span>
+                      <span className="text-[11px] font-medium leading-tight text-ink-400 sm:text-xs">{card.sub}</span>
                     </div>
-                    <div className="mt-5">
-                      <div className="font-display text-3xl font-bold tracking-tight text-ink-900 sm:text-4xl">
+                    <div className="mt-4 sm:mt-5">
+                      <div className="font-display text-2xl font-bold tracking-tight text-ink-900 sm:text-4xl">
                         {card.value}
                       </div>
                       <div className="mt-1 text-sm font-semibold text-ink-700 sm:text-base">
