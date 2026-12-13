@@ -2,6 +2,7 @@
 import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, X, Check, Layers, Wrench, Clock, User } from 'lucide-react';
+import { TechPill } from './TechPill';
 import type { Project } from '@/lib/types';
 
 interface Props {
@@ -102,24 +103,14 @@ export function ProjectModal({ project, onClose }: Props) {
                 ))}
               </ul>
 
-              {/* Architecture */}
+              {/* Tech */}
               <h4 className="mt-7 flex items-center gap-2 font-display text-base font-semibold text-ink-900">
                 <Wrench className="h-4 w-4 text-violet-600" />
-                Architecture
+                Tech Stack
               </h4>
-              <p className="mt-2.5 text-sm leading-relaxed text-ink-700">{project.architecture}</p>
-
-              {/* Tech */}
-              <h4 className="mt-7 font-display text-base font-semibold text-ink-900">Tech Stack</h4>
-              <div className="mt-3 flex flex-wrap gap-2">
+              <div className="mt-3 flex flex-wrap gap-2.5">
                 {project.tech.map((t) => (
-                  <span
-                    key={t}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-violet-200 bg-violet-50 px-3 py-1.5 text-sm font-medium text-violet-700"
-                  >
-                    <span className="h-2 w-2 rounded-full bg-gradient-to-br from-violet-500 to-violet-700" />
-                    {t}
-                  </span>
+                  <TechPill key={t} name={t} />
                 ))}
               </div>
 

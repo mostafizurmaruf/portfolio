@@ -53,7 +53,6 @@ model Project {
   challenge    String   @db.Text
   outcome      String   @db.Text
   features     Json // string[]
-  architecture String   @db.Text
   role         String
   duration     String
   sortOrder    Int      @default(0)

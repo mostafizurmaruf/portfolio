@@ -27,8 +27,6 @@ export const projects: Project[] = [
       'Real-time inventory sync across channels',
       'Admin dashboard with live order analytics',
     ],
-    architecture:
-      'Next.js App Router on Vercel edge functions, Supabase Postgres + RLS for data, Redis for inventory locking, and an event queue for order fulfillment webhooks.',
     role: 'Full-Stack Engineer & Lead',
     duration: '4 months',
   },
@@ -54,8 +52,6 @@ export const projects: Project[] = [
       'Offline-first sync with conflict resolution',
       'Social challenges with live leaderboards',
     ],
-    architecture:
-      'Flutter frontend with local Drift cache, Laravel API behind a queue, Postgres for state, and an OpenAI-powered planning service called via server-side edge functions.',
     role: 'Mobile & Backend Engineer',
     duration: '6 months',
   },
@@ -81,8 +77,6 @@ export const projects: Project[] = [
       'Drag-and-drop dashboard builder',
       'Role-based access & audit logging',
     ],
-    architecture:
-      'React + Zustand frontend, Node.js ingestion gateway with backpressure, ClickHouse column store, and Dockerized services orchestrated on a managed cluster.',
     role: 'Founding Engineer',
     duration: '8 months',
   },
@@ -108,8 +102,6 @@ export const projects: Project[] = [
       'Stripe Connect split payouts & escrow',
       'Map-based provider discovery',
     ],
-    architecture:
-      'React Native + Expo routed app, Supabase for auth & realtime, Postgres RLS policies for marketplace isolation, and Stripe Connect for provider payouts.',
     role: 'Full-Stack Engineer',
     duration: '2 months',
   },

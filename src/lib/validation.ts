@@ -43,7 +43,6 @@ export const projectSchema = z.object({
   challenge: str.default(''),
   outcome: str.default(''),
   features: strList,
-  architecture: str.default(''),
   role: str.max(191).default(''),
   duration: str.max(191).default(''),
   sortOrder: z.coerce.number().int().default(0),

@@ -49,7 +49,6 @@ export type Project = {
   challenge: string;
   outcome: string;
   features: string[];
-  architecture: string;
   role: string;
   duration: string;
   sortOrder?: number;

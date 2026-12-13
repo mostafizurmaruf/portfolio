@@ -53,7 +53,6 @@ export function toProject(row: ProjectRow): Project {
     challenge: row.challenge,
     outcome: row.outcome,
     features: arr(row.features),
-    architecture: row.architecture,
     role: row.role,
     duration: row.duration,
     sortOrder: row.sortOrder,

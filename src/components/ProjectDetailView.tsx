@@ -18,6 +18,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import type { Project } from '@/lib/types';
+import { TechPill } from './TechPill';
 
 interface Props {
   project: Project;
@@ -147,7 +148,7 @@ function CaseHero({ project }: { project: Project }) {
               variants={item}
               className="max-w-2xl text-lg leading-relaxed text-ink-700 sm:text-xl lg:col-span-7"
             >
-              {project.tagline} {project.description}
+              {project.tagline}
             </motion.p>
 
             <motion.div variants={item} className="flex flex-wrap items-center gap-3 lg:col-span-5 lg:justify-end">
@@ -305,7 +306,7 @@ function CaseBody({ project }: { project: Project }) {
         {/* Content */}
         <div className="space-y-16 lg:space-y-20">
           <Chapter id="overview" n={1} title="Overview">
-            <p className="max-w-3xl font-display text-xl font-medium leading-relaxed text-ink-700 sm:text-2xl sm:leading-relaxed">
+            <p className="font-display text-xl font-medium leading-relaxed text-ink-700 sm:text-2xl sm:leading-relaxed">
               {project.description}
             </p>
           </Chapter>
@@ -348,26 +349,19 @@ function CaseBody({ project }: { project: Project }) {
             </ol>
           </Chapter>
 
-          <Chapter id="architecture" n={4} title="Architecture">
+          <Chapter id="tech-stack" n={4} title="Tech Stack">
             <div className="relative overflow-hidden rounded-3xl border border-violet-200/80 bg-gradient-to-br from-violet-50 via-white to-indigo-50 shadow-soft">
               <div aria-hidden className="pointer-events-none absolute inset-0 grid-bg opacity-70" />
               <div className="relative flex items-center gap-2 border-b border-violet-200/70 bg-white/60 px-5 py-3 backdrop-blur">
                 <span className="h-2.5 w-2.5 rounded-full bg-rose-400" />
                 <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
                 <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
-                <span className="ml-3 font-mono text-xs text-ink-500">architecture.md</span>
+                <span className="ml-3 font-mono text-xs text-ink-500">tech.md</span>
               </div>
-              <div className="relative p-6 sm:p-8">
-                <p className="font-mono text-sm leading-7 text-ink-700 sm:text-[15px]">
-                  <span className="font-semibold text-violet-600">$</span> {project.architecture}
-                </p>
-                <div className="mt-6 flex flex-wrap gap-2">
-                  {project.tech.map((t) => (
-                    <span key={t} className="rounded-full border border-violet-200 bg-white px-3 py-1 text-xs font-semibold text-violet-700 shadow-soft">
-                      {t}
-                    </span>
-                  ))}
-                </div>
+              <div className="relative flex flex-wrap gap-3 p-6 sm:p-8">
+                {project.tech.map((t) => (
+                  <TechPill key={t} name={t} />
+                ))}
               </div>
             </div>
           </Chapter>

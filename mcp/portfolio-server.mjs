@@ -169,14 +169,18 @@ const projectFields = {
   tech: { type: 'array', items: { type: 'string' }, description: 'Tech stack' },
   liveUrl: { type: 'string', description: 'Live site / store link' },
   description: { type: 'string', description: 'Overview paragraph' },
-  challenge: { type: 'string', description: 'The problem / challenge' },
+  challenge: {
+    type: 'string',
+    description: 'Required. The problem the project solved / main challenge. Write it from what the user said; if that is not enough, ask the user.',
+  },
   outcome: { type: 'string', description: 'Result / impact' },
   features: { type: 'array', items: { type: 'string' }, description: 'Key features' },
-  architecture: { type: 'string', description: 'Architecture / technical notes' },
   role: { type: 'string', description: 'Your role' },
-  duration: { type: 'string', description: 'e.g. "3 months"' },
+  duration: { type: 'string', description: 'e.g. "3 months". Default "1 month" on create.' },
   sortOrder: { type: 'integer', description: 'Lower shows first. Default 0.' },
 };
+
+const REQUIRED_ON_CREATE = ['title', 'category', 'role', 'outcome', 'challenge'];
 
 const tools = [
   {
@@ -200,13 +204,15 @@ const tools = [
   {
     name: 'create_project',
     description:
-      'Add a new project to the portfolio. title, category (the platform, e.g. "Mobile App"), role and outcome are required: ' +
-      'if the user has not given role or outcome, ask them instead of inventing one. Write the rest from what the user said.',
-    inputSchema: { type: 'object', properties: projectFields, required: ['title', 'category', 'role', 'outcome'] },
+      'Add a new project to the portfolio. title, category (the platform, e.g. "Mobile App"), role, outcome and challenge are required. ' +
+      'If the user has not given role or outcome, ask them instead of inventing one. ' +
+      'Write challenge (the problem the project solved) from what the user said; if what they said is not enough to write it, ask them for it instead of inventing one. ' +
+      'Write the rest from what the user said.',
+    inputSchema: { type: 'object', properties: projectFields, required: REQUIRED_ON_CREATE },
     run: async (args) => {
-      const missing = ['title', 'category', 'role', 'outcome'].filter((k) => !String(args[k] ?? '').trim());
+      const missing = REQUIRED_ON_CREATE.filter((k) => !String(args[k] ?? '').trim());
       if (missing.length) throw new Error(`Missing required field(s): ${missing.join(', ')}. Ask the user for them.`);
-      const body = { device: 'desktop', ...args, slug: args.slug || slugify(args.title) };
+      const body = { device: 'desktop', duration: '1 month', ...args, slug: args.slug || slugify(args.title) };
       body.cover = await ensureUploaded(body.cover || (await coverFor({ ...body, url: body.liveUrl })));
       return api('POST', '/api/projects', body);
     },
@@ -254,6 +260,8 @@ const tools = [
     run: async ({ id, match_slug, regenerate_cover, ...changes }) => {
       const current = await findProject({ id, slug: match_slug });
       const next = { ...strip(current), ...changes };
+      if ('challenge' in changes && !String(changes.challenge ?? '').trim())
+        throw new Error('challenge cannot be empty. Ask the user for it.');
       if (regenerate_cover) next.cover = await coverFor({ ...next, url: next.liveUrl, style: regenerate_cover });
       if (next.cover !== current.cover) next.cover = await ensureUploaded(next.cover);
       return api('PUT', `/api/projects/${current.id}`, next);

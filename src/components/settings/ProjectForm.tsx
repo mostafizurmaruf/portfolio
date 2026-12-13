@@ -18,7 +18,6 @@ export const emptyProject: Project = {
   challenge: '',
   outcome: '',
   features: [],
-  architecture: '',
   role: '',
   duration: '',
   sortOrder: 0,
@@ -121,9 +120,6 @@ export function ProjectForm({ initial }: { initial?: Project }) {
         </Field>
         <Field label="Outcome">
           <TextArea value={d.outcome} onChange={(e) => set('outcome', e.target.value)} />
-        </Field>
-        <Field label="Architecture" full>
-          <TextArea value={d.architecture} onChange={(e) => set('architecture', e.target.value)} />
         </Field>
         <Field label="Features" hint="One per line" full>
           <LinesInput value={d.features} onChange={(v) => set('features', v)} />
