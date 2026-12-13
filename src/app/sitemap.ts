@@ -17,6 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const projects = await getProjects();
     return [
       home,
+      { url: `${siteUrl}/projects`, changeFrequency: 'monthly', priority: 0.9 },
       ...projects.map((p) => ({
         url: `${siteUrl}/projects/${p.slug}`,
         changeFrequency: 'yearly' as const,

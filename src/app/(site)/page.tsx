@@ -13,6 +13,9 @@ import { JsonLd } from '@/lib/json-ld';
 // Content is edited from /settings, so render from the database on each request.
 export const dynamic = 'force-dynamic';
 
+// The home page shows the first few projects; the rest live on /projects.
+const HOME_PROJECT_COUNT = 4;
+
 export default async function Home() {
   const [projects, experiences, about, contact] = await Promise.all([
     getProjects(),
@@ -41,7 +44,7 @@ export default async function Home() {
       <Navbar />
       <main>
         <Hero />
-        <Projects projects={projects} />
+        <Projects projects={projects.slice(0, HOME_PROJECT_COUNT)} total={projects.length} />
         <ToolsMarquee />
         <Experience experiences={experiences} />
         <About about={about} name={owner.name} role={owner.role} />

@@ -13,7 +13,7 @@ const marqueeItems = [
   'Scalable APIs',
 ];
 
-export function Projects({ projects }: { projects: Project[] }) {
+export function Projects({ projects, total }: { projects: Project[]; total: number }) {
   return (
     <section
       id="projects"
@@ -60,9 +60,9 @@ export function Projects({ projects }: { projects: Project[] }) {
 
           <div className="flex flex-wrap items-center gap-3">
             {/* Primary pill button with animated double-arrow swap */}
-            {projects[0] && (
+            {total > projects.length && (
             <Link
-              href={`/projects/${projects[0].slug}`}
+              href="/projects"
               className="group inline-flex items-center gap-3 rounded-full bg-white py-2.5 pl-5 pr-2.5 text-sm font-semibold text-ink-900 shadow-lg transition-colors hover:bg-violet-100"
             >
               <span>Check more projects</span>
@@ -86,7 +86,7 @@ export function Projects({ projects }: { projects: Project[] }) {
   );
 }
 
-function WorkCard({ project, index }: { project: Project; index: number }) {
+export function WorkCard({ project, index }: { project: Project; index: number }) {
   const platformTag = project.device === 'mobile' ? 'MOBILE APP' : 'WEBSITE';
   const categoryTag = project.category.toUpperCase();
 

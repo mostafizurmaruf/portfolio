@@ -89,6 +89,20 @@ export const getProjects = cache(async () =>
   (await prisma.project.findMany({ orderBy: order })).map(toProject),
 );
 
+/** One page of projects, for the infinite-scroll /projects page. */
+export async function getProjectsPage(offset: number, limit: number) {
+  const [rows, total] = await Promise.all([
+    prisma.project.findMany({ orderBy: order, skip: offset, take: limit }),
+    prisma.project.count(),
+  ]);
+  const nextOffset = offset + rows.length;
+  return {
+    projects: rows.map(toProject),
+    total,
+    nextOffset: nextOffset < total ? nextOffset : null,
+  };
+}
+
 export const getExperiences = cache(async () =>
   (await prisma.experience.findMany({ orderBy: order })).map(toExperience),
 );
