@@ -62,6 +62,21 @@ GitHub → Settings → Secrets and variables → Actions:
 | GET / POST | `/api/experiences` | list / create experience |
 | GET / PUT / DELETE | `/api/experiences/:id` | read / update / delete experience |
 
+## Claude Code (MCP)
+
+`mcp/portfolio-server.mjs` is a dependency-free MCP server, registered in `.mcp.json`, that lets
+Claude Code add, edit, list and delete projects through the REST API above, uploading cover
+images from a local path or URL. With no cover given it makes one with headless Chrome
+(`mcp/cover.mjs`): a screenshot of the project's live URL, or else a designed cover from its
+title, tagline and tech. Set it up once:
+
+```bash
+cp .env.mcp.example .env.mcp     # gitignored: PORTFOLIO_URL, PORTFOLIO_EMAIL, PORTFOLIO_PASSWORD
+```
+
+Then restart Claude Code in this folder, approve the `portfolio` server, and ask e.g.
+"add a project called X, cover ~/shots/x.png, built with Flutter".
+
 ## Layout
 
 - `prisma/schema.prisma` — models: `About`, `Contact` (single row, id 1), `Project`, `Experience`, `Admin`, `Session`, `Upload` (images stored in MySQL)
