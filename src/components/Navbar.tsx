@@ -10,6 +10,8 @@ import { navLinks } from '@/data/site';
 export function Navbar() {
   const pathname = usePathname();
   const isHome = pathname === '/';
+  // The projects archive sits on a dark background, so keep the bar solid there.
+  const solidAlways = pathname === '/projects';
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string>('/#home');
@@ -57,7 +59,7 @@ export function Navbar() {
       >
         <div
           className={`flex w-full items-center justify-between border-b px-5 transition-all duration-300 sm:px-8 lg:px-14 xl:px-20 ${
-            scrolled
+            scrolled || solidAlways
               ? 'border-slate-200/70 bg-white/95 py-3.5 shadow-soft md:bg-white/80 md:backdrop-blur-xl'
               : 'border-transparent bg-transparent py-5'
           }`}

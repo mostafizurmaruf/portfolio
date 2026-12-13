@@ -213,14 +213,14 @@ function CoverShowcase({ project }: { project: Project }) {
         {isMobile ? (
           <PhoneStage cover={project.cover} title={project.title} imageY={imageY} />
         ) : (
-          <BrowserStage project={project} imageY={imageY} />
+          <BrowserStage project={project} />
         )}
       </motion.div>
     </motion.div>
   );
 }
 
-function BrowserStage({ project, imageY }: { project: Project; imageY: MotionValue<string> }) {
+function BrowserStage({ project }: { project: Project }) {
   const host = project.slug.replace(/-/g, '') + '.app';
   return (
     <div className="overflow-hidden rounded-[1.5rem] bg-white">
@@ -236,14 +236,8 @@ function BrowserStage({ project, imageY }: { project: Project; imageY: MotionVal
         </div>
         <div className="hidden w-[52px] sm:block" />
       </div>
-      <div className="relative aspect-[16/9] w-full overflow-hidden sm:aspect-[21/10]">
-        <motion.img
-          style={{ y: imageY }}
-          src={project.cover}
-          alt={project.title}
-          className="absolute inset-0 h-[116%] w-full -translate-y-[8%] object-cover"
-        />
-      </div>
+      {/* Show the whole cover at its own aspect ratio — no crop. */}
+      <img src={project.cover} alt={project.title} className="block h-auto w-full" />
     </div>
   );
 }

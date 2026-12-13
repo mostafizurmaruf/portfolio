@@ -104,12 +104,20 @@ export function WorkCard({ project, index }: { project: Project; index: number }
     >
       <Link href={`/projects/${project.slug}`} className="block">
         {/* Project cover image */}
-        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-white/10 bg-[#12121A] transition-colors duration-300 group-hover:border-violet-500/40">
+        {/* 16:10 matches generated covers; other ratios (e.g. phone shots) are shown whole over a blurred copy. */}
+        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-white/10 bg-[#12121A] transition-colors duration-300 group-hover:border-violet-500/40">
+          <img
+            src={project.cover}
+            alt=""
+            aria-hidden
+            loading="lazy"
+            className="absolute inset-0 h-full w-full scale-110 object-cover opacity-50 blur-2xl"
+          />
           <img
             src={project.cover}
             alt={project.title}
             loading="lazy"
-            className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+            className="relative h-full w-full object-contain transition-transform duration-700 ease-out group-hover:scale-[1.04]"
           />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090E]/60 via-transparent to-transparent opacity-70 transition-opacity duration-500 group-hover:opacity-85" />
         </div>
