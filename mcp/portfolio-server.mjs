@@ -157,7 +157,7 @@ async function coverFor({ style, url, ...rest }) {
 const projectFields = {
   title: { type: 'string', description: 'Project name' },
   slug: { type: 'string', description: 'URL slug (lowercase-dashes). Defaults to the slugified title.' },
-  category: { type: 'string', description: 'e.g. "Mobile App", "Web App", "SaaS"' },
+  category: { type: 'string', description: 'Platform, e.g. "Mobile App", "Web App", "SaaS"' },
   tagline: { type: 'string', description: 'One-line pitch' },
   year: { type: 'string', description: 'e.g. "2026"' },
   cover: {
@@ -200,9 +200,12 @@ const tools = [
   {
     name: 'create_project',
     description:
-      'Add a new project to the portfolio. Only title and cover are required; write the rest from what the user said.',
-    inputSchema: { type: 'object', properties: projectFields, required: ['title'] },
+      'Add a new project to the portfolio. title, category (the platform, e.g. "Mobile App"), role and outcome are required: ' +
+      'if the user has not given role or outcome, ask them instead of inventing one. Write the rest from what the user said.',
+    inputSchema: { type: 'object', properties: projectFields, required: ['title', 'category', 'role', 'outcome'] },
     run: async (args) => {
+      const missing = ['title', 'category', 'role', 'outcome'].filter((k) => !String(args[k] ?? '').trim());
+      if (missing.length) throw new Error(`Missing required field(s): ${missing.join(', ')}. Ask the user for them.`);
       const body = { device: 'desktop', ...args, slug: args.slug || slugify(args.title) };
       body.cover = await ensureUploaded(body.cover || (await coverFor({ ...body, url: body.liveUrl })));
       return api('POST', '/api/projects', body);
