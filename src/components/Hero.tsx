@@ -60,12 +60,14 @@ export function Hero() {
 
           <motion.h1
             variants={item}
-            className="mt-6 font-display text-[2.75rem] font-bold leading-[1.04] tracking-tight text-ink-900 sm:text-6xl lg:text-[4.5rem] xl:text-[5.25rem]"
+            className="mt-6 font-display text-[min(2.75rem,11.8vw)] font-bold leading-[1.04] tracking-tight text-ink-900 sm:text-6xl lg:text-[4rem] xl:text-[5.25rem]"
           >
-            I build
-            <span className="relative mx-2 inline-block overflow-hidden">
+            Turn Your{' '}
+            <span className="block whitespace-nowrap">Digital Dreams</span>{' '}
+            Into{' '}
+            <span className="relative inline-block overflow-hidden pb-[0.12em] align-top">
               <span className="relative z-10 bg-gradient-to-br from-violet-700 via-violet-600 to-violet-500 bg-clip-text text-transparent">
-                full-stack
+                Reality
               </span>
               <motion.span
                 aria-hidden
@@ -84,7 +86,7 @@ export function Hero() {
                 <motion.path d="M3 13 Q150 3 297 11" stroke="#C4B5FD" strokeWidth="4" strokeLinecap="round" />
               </motion.svg>
             </span>
-            web & mobile experiences that feel effortless.
+            .
           </motion.h1>
 
           <motion.p variants={item} className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-700 sm:text-xl">
