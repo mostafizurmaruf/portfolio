@@ -12,6 +12,20 @@
   --color-bright-600: #7c3aed;
   --color-bright-700: #6d28d9;
 
+  /* Semantic colors. They flip in dark mode (see "Automatic dark mode" below); violet itself does not. */
+  --color-page: #ffffff;
+  --color-page-muted: #f8fafc;
+  --color-surface: #ffffff;
+  --color-night: #0f172a; /* dark in both modes */
+  --color-accent-500: var(--color-violet-500);
+  --color-accent-600: var(--color-violet-600);
+  --color-accent-700: var(--color-violet-700);
+  --color-glow: var(--color-violet-300); /* blurred background blobs */
+  --color-sheen: rgb(255 255 255 / 0.7); /* light sweeping over the headline */
+  --color-tint-50: var(--color-violet-50);
+  --color-tint-100: var(--color-violet-100);
+  --color-tint-200: var(--color-violet-200);
+
   --font-sans: var(--font-geist-sans);
   --font-display: var(--font-sora);
 
@@ -52,10 +66,11 @@
     }
   }
   body {
-    @apply bg-white text-ink-900 font-sans antialiased;
+    @apply bg-page text-ink-900 font-sans antialiased;
   }
   ::selection {
-    @apply bg-violet-200 text-violet-900;
+    background: var(--color-violet-200);
+    color: var(--color-violet-900);
   }
   /* Tailwind v4 resets buttons to the default cursor — restore the hand */
   button:not(:disabled),
@@ -71,8 +86,8 @@
   }
   /* Custom scrollbar */
   ::-webkit-scrollbar { width: 10px; height: 10px; }
-  ::-webkit-scrollbar-track { background: #F8FAFC; }
-  ::-webkit-scrollbar-thumb { background: var(--color-violet-200); border-radius: 9999px; border: 2px solid #F8FAFC; }
+  ::-webkit-scrollbar-track { background: var(--color-page-muted); }
+  ::-webkit-scrollbar-thumb { background: var(--color-tint-200); border-radius: 9999px; border: 2px solid var(--color-page-muted); }
   ::-webkit-scrollbar-thumb:hover { background: var(--color-violet-300); }
 }
 
@@ -98,5 +113,76 @@
   .mask-fade-b {
     -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent);
     mask-image: linear-gradient(to bottom, black 60%, transparent);
+  }
+}
+
+/*
+ * Automatic dark mode: follows the visitor's phone or computer setting.
+ * Only pages with an .auto-dark element take part; the admin panel stays light.
+ * !important is needed to beat the theme variables set inline on <html>.
+ */
+@media (prefers-color-scheme: dark) {
+  html:has(.auto-dark) {
+    color-scheme: dark;
+
+    --color-violet-500: var(--brand-dark-500) !important;
+    --color-violet-600: var(--brand-dark-600) !important;
+    --color-violet-700: var(--brand-dark-700) !important;
+    --color-indigo-500: var(--brand-dark-500) !important;
+    --color-indigo-600: var(--brand-dark-600) !important;
+    --color-bright-500: var(--color-violet-300) !important;
+    --color-bright-600: color-mix(in oklab, var(--color-violet-300), var(--color-violet-400)) !important;
+    --color-bright-700: var(--color-violet-400) !important;
+
+    /* A hint of the brand color in the dark backgrounds */
+    --color-page: color-mix(in oklab, var(--brand-dark-600) 9%, #0b0b10);
+    --color-page-muted: color-mix(in oklab, var(--brand-dark-600) 11%, #0e0e14);
+    --color-surface: color-mix(in oklab, var(--brand-dark-600) 12%, #16161d);
+    --color-accent-500: var(--color-violet-400);
+    --color-accent-600: color-mix(in oklab, var(--color-violet-300), var(--color-violet-400));
+    --color-accent-700: var(--color-violet-300);
+    --color-glow: var(--brand-dark-600);
+    --color-sheen: color-mix(in oklab, var(--color-page) 45%, transparent);
+    --color-tint-50: color-mix(in oklab, var(--brand-dark-600) 28%, #16161d);
+    --color-tint-100: color-mix(in oklab, var(--brand-dark-600) 40%, #16161d);
+    --color-tint-200: color-mix(in oklab, var(--brand-dark-600) 60%, #1e1e27);
+
+    --color-ink-300: #64616f;
+    --color-ink-400: #918e9d;
+    --color-ink-500: #aaa7b5;
+    --color-ink-700: #d2d0da;
+    --color-ink-900: #f4f3f7;
+    --color-slate-50: #1b1a23;
+    --color-slate-100: #22212b;
+    --color-slate-200: #302e3b;
+    --color-slate-300: #454252;
+
+    --color-emerald-50: #0d2a20;
+    --color-emerald-600: #059669;
+    --color-emerald-700: #6ee7b7;
+    --color-amber-50: #2c210d;
+    --color-amber-200: #5a4413;
+    --color-amber-700: #fcd34d;
+    --color-amber-900: #fde68a;
+    --color-red-50: #341519;
+    --color-red-600: #f87171;
+    --color-red-700: #fca5a5;
+
+    --shadow-soft: 0 4px 24px -6px rgb(0 0 0 / 0.5);
+  }
+
+  /* Sections that are dark in both modes keep the original neutrals */
+  .auto-dark .always-dark {
+    --color-ink-900: #0f172a;
+    --color-slate-200: #e2e8f0;
+    --color-slate-300: #cbd5e1;
+  }
+
+  /* Some tech logos are near-black, so they sit on a white tile */
+  .auto-dark .icon-chip {
+    background: #ffffff;
+  }
+  .auto-dark img.icon-chip {
+    padding: 2px;
   }
 }

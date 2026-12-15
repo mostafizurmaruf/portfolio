@@ -64,7 +64,7 @@ export default async function ProjectPage({ params }: PageProps<'/projects/[slug
   };
 
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-white">
+    <div className="auto-dark relative min-h-screen overflow-x-hidden bg-page">
       <JsonLd data={projectLd} />
       <AmbientBackground />
       <Navbar />

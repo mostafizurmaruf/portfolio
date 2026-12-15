@@ -60,7 +60,7 @@ export function Navbar() {
         <div
           className={`flex w-full items-center justify-between border-b px-5 transition-all duration-300 sm:px-8 lg:px-14 xl:px-20 ${
             scrolled || solidAlways
-              ? 'border-slate-200/70 bg-white/95 py-3.5 shadow-soft md:bg-white/80 md:backdrop-blur-xl'
+              ? 'border-slate-200/70 bg-surface/95 py-3.5 shadow-soft md:bg-surface/80 md:backdrop-blur-xl'
               : 'border-transparent bg-transparent py-5'
           }`}
         >
@@ -77,7 +77,7 @@ export function Navbar() {
               <span className="absolute -inset-0.5 -z-10 rounded-xl bg-violet-400/40 opacity-0 blur transition group-hover:opacity-100" />
             </span>
             <span className="font-display text-base font-semibold tracking-tight text-ink-900 lg:text-lg">
-              mostafizur<span className="text-violet-600">maruf</span>
+              mostafizur<span className="text-accent-600">maruf</span>
             </span>
           </Link>
 
@@ -89,13 +89,13 @@ export function Navbar() {
                   key={link.href}
                   href={link.href}
                   className={`relative rounded-lg px-4 py-2 text-base font-medium transition-colors lg:text-[17px] ${
-                    isActive ? 'text-violet-700' : 'text-ink-700 hover:text-violet-600'
+                    isActive ? 'text-accent-700' : 'text-ink-700 hover:text-accent-600'
                   }`}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="nav-pill"
-                      className="absolute inset-0 -z-10 rounded-lg bg-violet-100"
+                      className="absolute inset-0 -z-10 rounded-lg bg-tint-100"
                       transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                     />
                   )}
@@ -115,7 +115,7 @@ export function Navbar() {
             </Link>
             <button
               onClick={() => setOpen(true)}
-              className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white/70 text-ink-900 backdrop-blur md:hidden"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-surface/70 text-ink-900 backdrop-blur md:hidden"
               aria-label="Open menu"
             >
               <Menu className="h-5 w-5" />
@@ -132,18 +132,18 @@ export function Navbar() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setOpen(false)}
-              className="fixed inset-0 z-50 bg-ink-900/30 backdrop-blur-sm md:hidden"
+              className="fixed inset-0 z-50 bg-night/30 backdrop-blur-sm md:hidden"
             />
             <motion.aside
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', stiffness: 360, damping: 36 }}
-              className="fixed right-0 top-0 z-50 flex h-full w-[78%] max-w-sm flex-col bg-white p-6 shadow-2xl md:hidden"
+              className="fixed right-0 top-0 z-50 flex h-full w-[78%] max-w-sm flex-col bg-surface p-6 shadow-2xl md:hidden"
             >
               <div className="flex items-center justify-between">
                 <span className="font-display text-lg font-semibold">
-                  Mostafizur<span className="text-violet-600">Rahman Maruf</span>
+                  Mostafizur<span className="text-accent-600">Rahman Maruf</span>
                 </span>
                 <button
                   onClick={() => setOpen(false)}
@@ -165,7 +165,7 @@ export function Navbar() {
                     <Link
                       href={link.href}
                       onClick={() => setOpen(false)}
-                      className="flex items-center justify-between rounded-xl px-4 py-3.5 text-lg font-medium text-ink-700 transition-colors hover:bg-violet-50 hover:text-violet-700"
+                      className="flex items-center justify-between rounded-xl px-4 py-3.5 text-lg font-medium text-ink-700 transition-colors hover:bg-tint-50 hover:text-accent-700"
                     >
                       {link.label}
                       <ArrowUpRight className="h-4 w-4 text-violet-400" />

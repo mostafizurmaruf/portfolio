@@ -47,11 +47,11 @@ export function Hero() {
         >
           <motion.div
             variants={item}
-            className="inline-flex items-center gap-1.5 rounded-full border border-violet-200 bg-violet-50/80 px-3.5 py-1.5 text-sm font-medium text-violet-700 backdrop-blur"
+            className="inline-flex items-center gap-1.5 rounded-full border border-tint-200 bg-tint-50/80 px-3.5 py-1.5 text-sm font-medium text-accent-700 backdrop-blur"
           >
             <span className="relative flex h-2 w-2 shrink-0">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-violet-500 opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-violet-600" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-accent-600" />
             </span>
             <span className="whitespace-nowrap">Open for Opportunities</span>
             <Dot className="h-4 w-4 shrink-0 text-violet-400" />
@@ -71,7 +71,7 @@ export function Hero() {
               </span>
               <motion.span
                 aria-hidden
-                className="pointer-events-none absolute inset-y-0 left-0 z-20 skew-x-[-20deg] w-1/3 bg-gradient-to-r from-transparent via-white/70 to-transparent"
+                className="pointer-events-none absolute inset-y-0 left-0 z-20 skew-x-[-20deg] w-1/3 bg-gradient-to-r from-transparent via-sheen to-transparent"
                 animate={{ x: ['-180%', '450%'] }}
                 transition={{ duration: 2.6, repeat: Infinity, repeatDelay: 1.3, ease: 'easeInOut' }}
               />
@@ -105,7 +105,7 @@ export function Hero() {
             </a>
             <a
               href="#contact"
-              className="group inline-flex items-center gap-2 rounded-xl border border-violet-300 bg-white px-6 py-3.5 text-sm font-semibold text-violet-700 shadow-soft transition-all hover:border-violet-500 hover:shadow-glow-violet"
+              className="group inline-flex items-center gap-2 rounded-xl border border-violet-300 bg-surface px-6 py-3.5 text-sm font-semibold text-accent-700 shadow-soft transition-all hover:border-violet-500 hover:shadow-glow-violet"
             >
               Hire Me
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -141,13 +141,13 @@ export function Hero() {
         >
           <div className="relative mx-auto max-w-md lg:max-w-lg xl:max-w-xl">
             {/* Ambient violet glow */}
-            <div className="absolute -inset-6 -z-10 rounded-[2.5rem] bg-gradient-to-br from-violet-400/40 via-indigo-300/30 to-violet-100/20 blur-3xl" />
+            <div className="absolute -inset-6 -z-10 rounded-[2.5rem] bg-gradient-to-br from-violet-400/40 via-indigo-300/30 to-tint-100/20 blur-3xl" />
 
             {/* Portrait frame with theme-matched animated backdrop */}
             <motion.div
               animate={{ y: [0, -8, 0] }}
               transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-              className="group relative overflow-hidden rounded-[2rem] border border-violet-200/80 bg-gradient-to-br from-violet-600 via-violet-500 to-indigo-600 pt-4 shadow-card-hover"
+              className="group relative overflow-hidden rounded-[2rem] border border-tint-200/80 bg-gradient-to-br from-violet-600 via-violet-500 to-indigo-600 pt-4 shadow-card-hover"
             >
               {/* Subtle grid & animated inner aura */}
               <div className="pointer-events-none absolute inset-0 grid-bg opacity-20" />
@@ -171,7 +171,7 @@ export function Hero() {
               </div>
 
               {/* Minimal glassmorphic footer bar */}
-              <div className="relative z-20 flex items-center justify-between border-t border-white/15 bg-ink-900/55 px-5 py-3.5 md:bg-ink-900/35 md:backdrop-blur-md">
+              <div className="relative z-20 flex items-center justify-between border-t border-white/15 bg-night/55 px-5 py-3.5 md:bg-night/35 md:backdrop-blur-md">
                 <div>
                   <p className="font-display text-sm font-semibold text-white">
                     Mostafizur Rahman Maruf
@@ -189,17 +189,17 @@ export function Hero() {
             <motion.div
               animate={{ y: [0, 12, 0] }}
               transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-              className="absolute -left-6 bottom-20 z-20 hidden rounded-xl border border-slate-200 bg-white/95 px-3.5 py-2.5 shadow-soft sm:block"
+              className="absolute -left-6 bottom-20 z-20 hidden rounded-xl border border-slate-200 bg-surface/95 px-3.5 py-2.5 shadow-soft sm:block"
             >
               <div className="flex items-center gap-2 text-sm font-medium text-ink-700">
-                <Sparkles className="h-4 w-4 text-violet-500" />
+                <Sparkles className="h-4 w-4 text-accent-500" />
                 Pixel-perfect UI
               </div>
             </motion.div>
             <motion.div
               animate={{ y: [0, -12, 0] }}
               transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut', delay: 1.5 }}
-              className="absolute -right-4 top-6 z-20 hidden rounded-xl border border-slate-200 bg-white/95 px-3.5 py-2.5 shadow-soft sm:block"
+              className="absolute -right-4 top-6 z-20 hidden rounded-xl border border-slate-200 bg-surface/95 px-3.5 py-2.5 shadow-soft sm:block"
             >
               <div className="flex items-center gap-2 text-sm font-medium text-ink-700">
                 <span className="flex h-2 w-2 rounded-full bg-green-500" />
@@ -278,20 +278,20 @@ function HeroBackground({
       <motion.div className="absolute inset-0" style={{ background: spotlight }} />
 
       {/* Phones: static, lighter glows (animated blurs are too heavy for mobile GPUs) */}
-      <div className="absolute -left-20 top-10 h-72 w-72 rounded-full bg-violet-300/35 blur-[60px] md:hidden" />
-      <div className="absolute -right-20 top-1/3 h-72 w-72 rounded-full bg-indigo-300/30 blur-[60px] md:hidden" />
+      <div className="absolute -left-20 top-10 h-72 w-72 rounded-full bg-glow/35 blur-[60px] md:hidden" />
+      <div className="absolute -right-20 top-1/3 h-72 w-72 rounded-full bg-glow/30 blur-[60px] md:hidden" />
 
       {/* Desktop: animated breathing aurora blobs, beams, rings and particles */}
       <div className="absolute inset-0 hidden md:block">
         <motion.div
           animate={{ x: [0, 45, 0], y: [0, -30, 0] }}
           transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute -left-20 top-10 h-[28rem] w-[28rem] rounded-full bg-violet-300/35 blur-[100px] will-change-transform"
+          className="absolute -left-20 top-10 h-[28rem] w-[28rem] rounded-full bg-glow/35 blur-[100px] will-change-transform"
         />
         <motion.div
           animate={{ x: [0, -40, 0], y: [0, 32, 0] }}
           transition={{ duration: 11, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-          className="absolute right-[-5rem] top-1/4 h-[30rem] w-[30rem] rounded-full bg-indigo-300/30 blur-[110px] will-change-transform"
+          className="absolute right-[-5rem] top-1/4 h-[30rem] w-[30rem] rounded-full bg-glow/30 blur-[110px] will-change-transform"
         />
 
         {/* Rotating orbital rings */}
@@ -306,7 +306,7 @@ function HeroBackground({
         <motion.div
           animate={{ rotate: -360 }}
           transition={{ duration: 38, repeat: Infinity, ease: 'linear' }}
-          className="absolute right-[10%] top-1/2 hidden h-[24rem] w-[24rem] -translate-y-1/2 rounded-full border border-violet-200/70 lg:block"
+          className="absolute right-[10%] top-1/2 hidden h-[24rem] w-[24rem] -translate-y-1/2 rounded-full border border-tint-200/70 lg:block"
         >
           <span className="absolute left-0 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet-400" />
         </motion.div>

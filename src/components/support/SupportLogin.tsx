@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation';
 import { HelpCircle, Loader2, LifeBuoy } from 'lucide-react';
 
 const inputCls =
-  'mt-1.5 w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-ink-900 placeholder:text-ink-400 focus:border-violet-400 focus:outline-none focus:ring-4 focus:ring-violet-100';
+  'mt-1.5 w-full rounded-lg border border-slate-200 bg-surface px-3.5 py-2.5 text-sm text-ink-900 placeholder:text-ink-400 focus:border-violet-400 focus:outline-none focus:ring-4 focus:ring-tint-100';
 
 /** Simple sign-in card: just the purchase code. */
 export function SupportLogin({ linkExpired }: { linkExpired: boolean }) {
@@ -40,14 +40,14 @@ export function SupportLogin({ linkExpired }: { linkExpired: boolean }) {
     <div className="flex min-h-[calc(100dvh-10rem)] items-center justify-center">
       <div className="w-full max-w-md">
         <div className="mb-6 text-center">
-          <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-violet-100 text-violet-700">
+          <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-tint-100 text-accent-700">
             <LifeBuoy className="h-6 w-6" />
           </span>
           <h1 className="mt-4 font-display text-2xl font-bold text-ink-900">Sign in to support</h1>
           <p className="mt-1.5 text-sm text-ink-500">Use the purchase code of any item you bought on Envato.</p>
         </div>
 
-        <form onSubmit={submit} className="rounded-xl border border-slate-200 bg-white p-6 sm:p-7">
+        <form onSubmit={submit} className="rounded-xl border border-slate-200 bg-surface p-6 sm:p-7">
           <label className="block text-sm font-medium text-ink-700" htmlFor="purchase-code">
             Purchase code
           </label>
@@ -65,7 +65,7 @@ export function SupportLogin({ linkExpired }: { linkExpired: boolean }) {
             href="https://help.market.envato.com/hc/en-us/articles/202822600-Where-Is-My-Purchase-Code"
             target="_blank"
             rel="noreferrer"
-            className="mt-1.5 inline-flex items-center gap-1 text-xs text-violet-600 hover:underline"
+            className="mt-1.5 inline-flex items-center gap-1 text-xs text-accent-600 hover:underline"
           >
             <HelpCircle className="h-3.5 w-3.5" /> Where do I find my purchase code?
           </a>

@@ -24,14 +24,14 @@ export function About({ about, name, role }: { about: AboutData; name: string; r
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-80px' }}
             transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] as const }}
-            className="flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-white p-6 shadow-soft sm:p-8 lg:col-span-7 lg:p-10"
+            className="flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-surface p-6 shadow-soft sm:p-8 lg:col-span-7 lg:p-10"
           >
             <div>
               {/* Profile Header */}
               <div className="flex flex-col gap-4 border-b border-slate-100 pb-6 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-center gap-4">
                   <div className="relative shrink-0">
-                    <div className="absolute -inset-1.5 -z-10 rounded-2xl bg-gradient-to-br from-violet-300/40 to-violet-100/20 blur-xl" />
+                    <div className="absolute -inset-1.5 -z-10 rounded-2xl bg-gradient-to-br from-violet-300/40 to-tint-100/20 blur-xl" />
                     <div className="h-20 w-20 overflow-hidden rounded-2xl border border-slate-200 shadow-soft sm:h-24 sm:w-24">
                       <img
                         src={about.avatarUrl}
@@ -44,11 +44,11 @@ export function About({ about, name, role }: { about: AboutData; name: string; r
                     <h3 className="font-display text-xl font-bold text-ink-900 sm:text-2xl">
                       {name}
                     </h3>
-                    <p className="mt-0.5 text-sm font-medium text-violet-600 sm:text-base">
+                    <p className="mt-0.5 text-sm font-medium text-accent-600 sm:text-base">
                       {role}
                     </p>
                     <p className="mt-1.5 inline-flex items-center gap-1.5 text-xs font-medium text-ink-500">
-                      <MapPin className="h-3.5 w-3.5 text-violet-500" />
+                      <MapPin className="h-3.5 w-3.5 text-accent-500" />
                       {about.location}
                     </p>
                   </div>
@@ -74,7 +74,7 @@ export function About({ about, name, role }: { about: AboutData; name: string; r
                     key={trait}
                     className="flex items-center gap-2.5 rounded-xl border border-slate-100 bg-slate-50/70 px-3.5 py-2.5 text-sm font-medium text-ink-900 sm:text-[15px]"
                   >
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-violet-600" />
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-accent-600" />
                     {trait}
                   </li>
                 ))}
@@ -100,10 +100,10 @@ export function About({ about, name, role }: { about: AboutData; name: string; r
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: '-40px' }}
                     transition={{ duration: 0.5, delay: i * 0.07, ease: [0.16, 1, 0.3, 1] as const }}
-                    className="flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-white p-4 shadow-soft sm:p-6 transition-all duration-300 hover:-translate-y-1 hover:border-violet-200 hover:shadow-card-hover"
+                    className="flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-surface p-4 shadow-soft sm:p-6 transition-all duration-300 hover:-translate-y-1 hover:border-tint-200 hover:shadow-card-hover"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="flex h-9 w-9 shrink-0 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-violet-50 text-violet-600">
+                      <span className="flex h-9 w-9 shrink-0 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-tint-50 text-accent-600">
                         <Icon className="h-5 w-5" />
                       </span>
                       <span className="text-[11px] font-medium leading-tight text-ink-400 sm:text-xs">{card.sub}</span>
@@ -122,8 +122,8 @@ export function About({ about, name, role }: { about: AboutData; name: string; r
             </div>
 
             {/* Core Focus Card */}
-            <div className="rounded-3xl border border-violet-200/70 bg-gradient-to-br from-violet-50/80 via-white to-indigo-50/60 p-6 shadow-soft">
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-violet-700">
+            <div className="rounded-3xl border border-tint-200/70 bg-gradient-to-br from-tint-50/80 via-surface to-tint-50/60 p-6 shadow-soft">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-accent-700">
                 <Layers className="h-4 w-4" />
                 Core Focus
               </div>
@@ -131,7 +131,7 @@ export function About({ about, name, role }: { about: AboutData; name: string; r
                 {focusAreas.map((area) => (
                   <span
                     key={area}
-                    className="rounded-xl border border-violet-200/80 bg-white px-3.5 py-1.5 text-xs font-semibold text-ink-800 shadow-sm sm:text-sm"
+                    className="rounded-xl border border-tint-200/80 bg-surface px-3.5 py-1.5 text-xs font-semibold text-ink-800 shadow-sm sm:text-sm"
                   >
                     {area}
                   </span>

@@ -48,7 +48,7 @@ export function Experience({ experiences }: { experiences: ExperienceItem[] }) {
                 {/* Connector from the line to the card */}
                 <div
                   aria-hidden
-                  className="absolute left-2.5 top-16 h-[2px] w-[1.625rem] -translate-y-1/2 bg-violet-200 sm:w-[2.875rem] lg:top-1/2 lg:w-[3.375rem]"
+                  className="absolute left-2.5 top-16 h-[2px] w-[1.625rem] -translate-y-1/2 bg-tint-200 sm:w-[2.875rem] lg:top-1/2 lg:w-[3.375rem]"
                 />
                 {/* Dot; blinks on the current job */}
                 <div
@@ -56,8 +56,8 @@ export function Experience({ experiences }: { experiences: ExperienceItem[] }) {
                   className="absolute left-2.5 top-16 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center lg:top-1/2"
                 >
                   {exp.current && <span className="absolute h-8 w-8 animate-ping rounded-full bg-violet-400/40" />}
-                  <span className="relative flex h-5 w-5 items-center justify-center rounded-full border-[3px] border-violet-600 bg-white">
-                    {exp.current && <span className="h-2 w-2 rounded-full bg-violet-600" />}
+                  <span className="relative flex h-5 w-5 items-center justify-center rounded-full border-[3px] border-accent-600 bg-surface">
+                    {exp.current && <span className="h-2 w-2 rounded-full bg-accent-600" />}
                   </span>
                 </div>
 
@@ -80,7 +80,7 @@ function JobCard({ exp }: { exp: ExperienceItem }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-80px' }}
       transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] as const }}
-      className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-soft lg:grid lg:grid-cols-12"
+      className="overflow-hidden rounded-2xl border border-slate-200 bg-surface shadow-soft lg:grid lg:grid-cols-12"
     >
       {/* Date side */}
       <div className="flex flex-col justify-center bg-violet-600 px-6 py-7 text-white sm:px-8 lg:col-span-5 lg:p-10">
@@ -107,7 +107,7 @@ function JobCard({ exp }: { exp: ExperienceItem }) {
             // eslint-disable-next-line @next/next/no-img-element
             <img src={exp.logo} alt="" loading="lazy" className="h-8 w-auto max-w-[140px] object-contain" />
           )}
-          <span className="font-semibold text-violet-700">{exp.company}</span>
+          <span className="font-semibold text-accent-700">{exp.company}</span>
           {exp.location && <span className="text-ink-500">{exp.location}</span>}
           {exp.current && (
             <span className="inline-flex items-center gap-2 text-base font-medium text-emerald-700">

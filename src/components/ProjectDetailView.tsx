@@ -81,12 +81,12 @@ function CaseHero({ project }: { project: Project }) {
         <motion.div
           animate={{ x: [0, 45, 0], y: [0, -30, 0], scale: [1, 1.12, 1] }}
           transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute -left-20 top-10 h-[28rem] w-[28rem] rounded-full bg-violet-300/35 blur-[100px]"
+          className="absolute -left-20 top-10 h-[28rem] w-[28rem] rounded-full bg-glow/35 blur-[100px]"
         />
         <motion.div
           animate={{ x: [0, -40, 0], y: [0, 32, 0], scale: [1, 1.14, 1] }}
           transition={{ duration: 11, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-          className="absolute right-[-5rem] top-1/4 h-[30rem] w-[30rem] rounded-full bg-indigo-300/30 blur-[110px]"
+          className="absolute right-[-5rem] top-1/4 h-[30rem] w-[30rem] rounded-full bg-glow/30 blur-[110px]"
         />
         <motion.div
           animate={{ left: ['-20%', '115%'], opacity: [0, 1, 1, 0] }}
@@ -100,11 +100,11 @@ function CaseHero({ project }: { project: Project }) {
           {/* Badge */}
           <motion.div
             variants={item}
-            className="inline-flex items-center gap-2 rounded-full border border-violet-200 bg-violet-50/80 px-3.5 py-1.5 text-sm font-medium text-violet-700 backdrop-blur"
+            className="inline-flex items-center gap-2 rounded-full border border-tint-200 bg-tint-50/80 px-3.5 py-1.5 text-sm font-medium text-accent-700 backdrop-blur"
           >
             <span className="relative flex h-2 w-2 shrink-0">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-violet-500 opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-violet-600" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-accent-600" />
             </span>
             Case Study
             <span className="text-violet-300">/</span>
@@ -124,7 +124,7 @@ function CaseHero({ project }: { project: Project }) {
               </span>
               <motion.span
                 aria-hidden
-                className="pointer-events-none absolute inset-y-0 z-20 w-1/3 skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/70 to-transparent"
+                className="pointer-events-none absolute inset-y-0 z-20 w-1/3 skew-x-[-20deg] bg-gradient-to-r from-transparent via-sheen to-transparent"
                 animate={{ left: ['-60%', '150%'] }}
                 transition={{ duration: 2.6, repeat: Infinity, repeatDelay: 1.3, ease: 'easeInOut' }}
               />
@@ -156,10 +156,10 @@ function CaseHero({ project }: { project: Project }) {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="group inline-flex items-center gap-3 rounded-full bg-ink-900 py-2 pl-5 pr-2 text-sm font-semibold text-white shadow-lg transition-colors hover:bg-violet-700"
+                className="group inline-flex items-center gap-3 rounded-full bg-ink-900 py-2 pl-5 pr-2 text-sm font-semibold text-surface shadow-lg transition-colors hover:bg-accent-700"
               >
                 Live demo
-                <span className="relative flex h-8 w-8 items-center justify-center overflow-hidden rounded-full bg-white text-ink-900">
+                <span className="relative flex h-8 w-8 items-center justify-center overflow-hidden rounded-full bg-surface text-ink-900">
                   <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-6 group-hover:translate-x-6" />
                   <ArrowUpRight className="absolute h-4 w-4 -translate-x-6 translate-y-6 transition-transform duration-300 group-hover:translate-x-0 group-hover:translate-y-0" />
                 </span>
@@ -224,14 +224,14 @@ function CoverShowcase({ project }: { project: Project }) {
 function BrowserStage({ project }: { project: Project }) {
   const host = project.slug.replace(/-/g, '') + '.app';
   return (
-    <div className="overflow-hidden rounded-[1.5rem] bg-white">
+    <div className="overflow-hidden rounded-[1.5rem] bg-surface">
       <div className="flex items-center gap-3 border-b border-slate-200 bg-slate-50 px-4 py-3">
         <div className="flex gap-1.5">
           <span className="h-3 w-3 rounded-full bg-rose-400" />
           <span className="h-3 w-3 rounded-full bg-amber-400" />
           <span className="h-3 w-3 rounded-full bg-emerald-400" />
         </div>
-        <div className="mx-auto flex max-w-sm flex-1 items-center justify-center gap-1.5 rounded-lg bg-white px-3 py-1 font-mono text-xs text-ink-400 ring-1 ring-slate-200">
+        <div className="mx-auto flex max-w-sm flex-1 items-center justify-center gap-1.5 rounded-lg bg-surface px-3 py-1 font-mono text-xs text-ink-400 ring-1 ring-slate-200">
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
           {host}
         </div>
@@ -259,9 +259,9 @@ function PhoneStage({ cover, title, imageY }: { cover: string; title: string; im
       <motion.div
         animate={{ y: [0, -8, 0] }}
         transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-        className="relative z-10 h-[86%] aspect-[9/19] rounded-[2.2rem] border-[6px] border-ink-900 bg-ink-900 shadow-2xl"
+        className="relative z-10 h-[86%] aspect-[9/19] rounded-[2.2rem] border-[6px] border-night bg-night shadow-2xl"
       >
-        <span className="absolute left-1/2 top-2 z-10 h-4 w-16 -translate-x-1/2 rounded-full bg-ink-900" />
+        <span className="absolute left-1/2 top-2 z-10 h-4 w-16 -translate-x-1/2 rounded-full bg-night" />
         <img src={cover} alt={title} className="h-full w-full rounded-[1.7rem] object-cover" />
       </motion.div>
     </div>
@@ -291,7 +291,7 @@ function Chapter({
       className="scroll-mt-28 border-t border-slate-200/80 pt-10 first:border-t-0 first:pt-0"
     >
       <div className="flex items-baseline gap-4">
-        <span className="font-mono text-sm font-medium text-violet-600">{pad(n)}</span>
+        <span className="font-mono text-sm font-medium text-accent-600">{pad(n)}</span>
         <h2 className="font-display text-3xl font-bold tracking-tight text-ink-900 sm:text-4xl">{title}</h2>
       </div>
       <div className="mt-6">{children}</div>
@@ -325,7 +325,7 @@ function CaseBody({ project }: { project: Project }) {
                 </span>
                 <p className="relative mt-4 text-base leading-relaxed text-white/95 sm:text-lg">{project.outcome}</p>
               </div>
-              <span className="absolute left-1/2 top-1/2 z-10 hidden h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-4 border-white bg-ink-900 text-white shadow-lg md:flex">
+              <span className="absolute left-1/2 top-1/2 z-10 hidden h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-4 border-page bg-ink-900 text-surface shadow-lg md:flex">
                 <ArrowRight className="h-4 w-4" />
               </span>
             </div>
@@ -336,9 +336,9 @@ function CaseBody({ project }: { project: Project }) {
               {project.features.map((feature, i) => (
                 <li
                   key={feature}
-                  className="group flex items-center gap-6 py-5 transition-colors hover:bg-violet-50/50 sm:py-6"
+                  className="group flex items-center gap-6 py-5 transition-colors hover:bg-tint-50/50 sm:py-6"
                 >
-                  <span className="w-10 shrink-0 font-display text-2xl font-bold text-ink-300 transition-colors group-hover:text-violet-600 sm:text-3xl">
+                  <span className="w-10 shrink-0 font-display text-2xl font-bold text-ink-300 transition-colors group-hover:text-accent-600 sm:text-3xl">
                     {pad(i + 1)}
                   </span>
                   <span className="flex-1 text-base font-medium text-ink-900 transition-transform duration-300 group-hover:translate-x-1 sm:text-lg">
@@ -350,9 +350,9 @@ function CaseBody({ project }: { project: Project }) {
           </Chapter>
 
           <Chapter id="tech-stack" n={4} title="Tech Stack">
-            <div className="relative overflow-hidden rounded-3xl border border-violet-200/80 bg-gradient-to-br from-violet-50 via-white to-indigo-50 shadow-soft">
+            <div className="relative overflow-hidden rounded-3xl border border-tint-200/80 bg-gradient-to-br from-tint-50 via-surface to-tint-50 shadow-soft">
               <div aria-hidden className="pointer-events-none absolute inset-0 grid-bg opacity-70" />
-              <div className="relative flex items-center gap-2 border-b border-violet-200/70 bg-white/60 px-5 py-3 backdrop-blur">
+              <div className="relative flex items-center gap-2 border-b border-tint-200/70 bg-surface/60 px-5 py-3 backdrop-blur">
                 <span className="h-2.5 w-2.5 rounded-full bg-rose-400" />
                 <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
                 <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
@@ -378,7 +378,7 @@ function NextProject({ nextProject }: { nextProject: Project }) {
     <section className="px-5 sm:px-8 lg:px-14 xl:px-20">
       <Link
         href={`/projects/${nextProject.slug}`}
-        className="group relative block overflow-hidden rounded-[2rem] border border-white/10 bg-[#09090E] text-white"
+        className="always-dark group relative block overflow-hidden rounded-[2rem] border border-white/10 bg-[#09090E] text-white"
       >
         <img
           src={nextProject.cover}

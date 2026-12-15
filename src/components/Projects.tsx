@@ -17,7 +17,7 @@ export function Projects({ projects, total }: { projects: Project[]; total: numb
   return (
     <section
       id="projects"
-      className="relative overflow-hidden border-y border-white/10 bg-[#09090E] py-20 text-white sm:py-28"
+      className="always-dark relative overflow-hidden border-y border-white/10 bg-[#09090E] py-20 text-white sm:py-28"
     >
       {/* Ambient dark-mode violet glows */}
       <div

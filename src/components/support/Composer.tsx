@@ -81,7 +81,7 @@ export function Composer({
         maxLength={MAX_MESSAGE_LENGTH}
         placeholder={placeholder}
         aria-label="Message"
-        className="block w-full resize-y rounded-lg border border-slate-200 bg-white px-4 py-3 text-[15px] leading-7 text-ink-900 placeholder:text-ink-400 focus:border-violet-400 focus:outline-none focus:ring-4 focus:ring-violet-100"
+        className="block w-full resize-y rounded-lg border border-slate-200 bg-surface px-4 py-3 text-[15px] leading-7 text-ink-900 placeholder:text-ink-400 focus:border-violet-400 focus:outline-none focus:ring-4 focus:ring-tint-100"
       />
 
       {attachment && (
@@ -92,7 +92,7 @@ export function Composer({
             type="button"
             onClick={() => setAttachment('')}
             aria-label="Remove attachment"
-            className="absolute -right-2 -top-2 rounded-full bg-ink-900 p-1 text-white hover:bg-ink-700"
+            className="absolute -right-2 -top-2 rounded-full bg-ink-900 p-1 text-surface hover:bg-ink-700"
           >
             <X className="h-3 w-3" />
           </button>
@@ -105,7 +105,7 @@ export function Composer({
             value={licenseId ?? ''}
             onChange={(e) => setLicenseId(e.target.value ? Number(e.target.value) : null)}
             aria-label="Item"
-            className="min-w-0 max-w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-ink-700 focus:border-violet-400 focus:outline-none sm:max-w-52"
+            className="min-w-0 max-w-full rounded-lg border border-slate-200 bg-surface px-3 py-2 text-sm text-ink-700 focus:border-violet-400 focus:outline-none sm:max-w-52"
           >
             <option value="">General</option>
             {items.map((i) => (
@@ -119,7 +119,7 @@ export function Composer({
           type="button"
           onClick={() => fileInput.current?.click()}
           disabled={uploading}
-          className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-ink-700 hover:bg-slate-50 disabled:opacity-50"
+          className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-surface px-3 py-2 text-sm font-medium text-ink-700 hover:bg-slate-50 disabled:opacity-50"
         >
           {uploading ? <Loader2 className="h-4 w-4 animate-spin" /> : <ImagePlus className="h-4 w-4" />}
           Attach image

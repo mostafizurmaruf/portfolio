@@ -48,11 +48,11 @@ export function AdminThread({
   return (
     <div className="space-y-6">
       {/* Customer header */}
-      <section className="flex flex-wrap items-center gap-4 rounded-xl border border-slate-200 bg-white px-5 py-4 sm:px-6">
+      <section className="flex flex-wrap items-center gap-4 rounded-xl border border-slate-200 bg-surface px-5 py-4 sm:px-6">
         <Link href="/settings/support" className="rounded-md p-1.5 text-ink-500 hover:bg-slate-100" aria-label="Back to inboxes">
           <ArrowLeft className="h-5 w-5" />
         </Link>
-        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-violet-100 font-display text-lg font-bold text-violet-700">
+        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-tint-100 font-display text-lg font-bold text-accent-700">
           {inbox.username.charAt(0).toUpperCase()}
         </span>
         <div className="min-w-0 flex-1">
@@ -64,7 +64,7 @@ export function AdminThread({
             )}
           </div>
           {inbox.email ? (
-            <a href={`mailto:${inbox.email}`} className="mt-0.5 inline-flex items-center gap-1.5 text-sm text-ink-500 hover:text-violet-600">
+            <a href={`mailto:${inbox.email}`} className="mt-0.5 inline-flex items-center gap-1.5 text-sm text-ink-500 hover:text-accent-600">
               <Mail className="h-3.5 w-3.5" /> {inbox.email}
             </a>
           ) : (
@@ -78,7 +78,7 @@ export function AdminThread({
           disabled={busy}
           className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold disabled:opacity-60 ${
             status === 'solved'
-              ? 'border border-slate-200 bg-white text-ink-700 hover:bg-slate-50'
+              ? 'border border-slate-200 bg-surface text-ink-700 hover:bg-slate-50'
               : 'bg-emerald-600 text-white hover:bg-emerald-700'
           }`}
         >
@@ -95,7 +95,7 @@ export function AdminThread({
 
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
         <div className="min-w-0 space-y-6">
-          <section className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
+          <section className="rounded-xl border border-slate-200 bg-surface p-5 sm:p-6">
             <h2 className="mb-3 font-display text-base font-semibold text-ink-900">Reply to {inbox.username}</h2>
             <Composer items={items} uploadUrl="/api/uploads" onSend={send} placeholder={`Write your reply to ${inbox.username}…`} />
             <p className="mt-3 text-xs text-ink-400">
@@ -114,7 +114,7 @@ export function AdminThread({
           />
         </div>
 
-        <aside className="order-first space-y-3 rounded-xl border border-slate-200 bg-white p-5 lg:sticky lg:top-24 lg:order-none">
+        <aside className="order-first space-y-3 rounded-xl border border-slate-200 bg-surface p-5 lg:sticky lg:top-24 lg:order-none">
           <p className="text-xs font-semibold uppercase tracking-wider text-ink-400">Purchases ({inbox.licenses.length})</p>
           {inbox.licenses.map((l) => (
             <LicenseCard key={l.id} l={l} mounted={mounted} showCode />

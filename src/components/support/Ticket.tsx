@@ -23,13 +23,13 @@ export function MessageCard({ m, name, mounted }: { m: SupportMessageDTO; name: 
   const fromSupport = m.sender === 'admin';
   return (
     <article
-      className={`overflow-hidden rounded-xl border bg-white ${
-        fromSupport ? 'border-violet-200 shadow-[inset_4px_0_0_0_var(--color-violet-500)]' : 'border-slate-200'
+      className={`overflow-hidden rounded-xl border bg-surface ${
+        fromSupport ? 'border-tint-200 shadow-[inset_4px_0_0_0_var(--color-violet-500)]' : 'border-slate-200'
       }`}
     >
       <header
         className={`flex flex-wrap items-center gap-x-3 gap-y-1 border-b px-5 py-3 sm:px-6 ${
-          fromSupport ? 'border-violet-100 bg-violet-50/60' : 'border-slate-100 bg-slate-50/70'
+          fromSupport ? 'border-tint-100 bg-tint-50/60' : 'border-slate-100 bg-slate-50/70'
         }`}
       >
         <span
@@ -42,7 +42,7 @@ export function MessageCard({ m, name, mounted }: { m: SupportMessageDTO; name: 
         <span className="font-semibold text-ink-900">{name}</span>
         <span
           className={`rounded px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide ${
-            fromSupport ? 'bg-violet-100 text-violet-700' : 'bg-slate-200/70 text-ink-500'
+            fromSupport ? 'bg-tint-100 text-accent-700' : 'bg-slate-200/70 text-ink-500'
           }`}
         >
           {fromSupport ? 'Support' : 'Customer'}
@@ -96,7 +96,7 @@ export function StatusPill({ status }: { status: SupportStatusType }) {
       <CheckCircle2 className="h-3.5 w-3.5" /> Solved
     </span>
   ) : (
-    <span className="inline-flex items-center gap-1 rounded-full bg-violet-50 px-2.5 py-0.5 text-xs font-semibold text-violet-700">
+    <span className="inline-flex items-center gap-1 rounded-full bg-tint-50 px-2.5 py-0.5 text-xs font-semibold text-accent-700">
       <CircleDot className="h-3.5 w-3.5" /> Open
     </span>
   );
@@ -190,7 +190,7 @@ export function TicketMessages({
   return (
     <section className="space-y-4" aria-label="Conversation, newest first" aria-live="polite">
       {messages.length === 0 && (
-        <p className="rounded-xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center text-ink-500">{emptyText}</p>
+        <p className="rounded-xl border border-dashed border-slate-300 bg-surface px-6 py-12 text-center text-ink-500">{emptyText}</p>
       )}
       {newestFirst.map((m) =>
         m.sender === 'system' ? (
@@ -206,11 +206,11 @@ export function TicketMessages({
               <Loader2 className="h-4 w-4 animate-spin" /> Loading older messages…
             </span>
           ) : failed ? (
-            <button onClick={loadOlder} className="font-medium text-violet-600 hover:underline">
+            <button onClick={loadOlder} className="font-medium text-accent-600 hover:underline">
               Could not load older messages. Try again
             </button>
           ) : hasMore ? (
-            <button onClick={loadOlder} className="font-medium text-violet-600 hover:underline">
+            <button onClick={loadOlder} className="font-medium text-accent-600 hover:underline">
               Load older messages
             </button>
           ) : (

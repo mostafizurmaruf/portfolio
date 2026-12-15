@@ -17,9 +17,9 @@ export function SectionHeading({ eyebrow, title, description, align = 'center' }
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
-        className="inline-flex items-center gap-2 rounded-full border border-violet-200 bg-violet-50 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-violet-700"
+        className="inline-flex items-center gap-2 rounded-full border border-tint-200 bg-tint-50 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-accent-700"
       >
-        <span className="h-1.5 w-1.5 rounded-full bg-violet-500" />
+        <span className="h-1.5 w-1.5 rounded-full bg-accent-500" />
         {eyebrow}
       </motion.span>
       <motion.h2

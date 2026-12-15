@@ -53,7 +53,7 @@ export function ProjectsArchive({ initial, pageSize }: { initial: Page; pageSize
   }, [loadMore, nextOffset, error]);
 
   return (
-    <section className="relative min-h-screen overflow-hidden bg-[#09090E] pb-24 pt-32 text-white sm:pb-32 sm:pt-40">
+    <section className="always-dark relative min-h-screen overflow-hidden bg-[#09090E] pb-24 pt-32 text-white sm:pb-32 sm:pt-40">
       <div
         aria-hidden
         className="pointer-events-none absolute -right-40 top-20 h-[34rem] w-[34rem] rounded-full bg-violet-600/20 blur-[80px] md:blur-[140px]"

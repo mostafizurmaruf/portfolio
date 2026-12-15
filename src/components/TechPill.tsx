@@ -41,10 +41,10 @@ export function TechPill({ name }: { name: string }) {
   const [failed, setFailed] = useState(false);
 
   return (
-    <span className="group inline-flex items-center gap-2.5 rounded-xl border border-slate-200/90 bg-white/95 py-2 pl-2 pr-4 shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:border-violet-300 hover:shadow-glow-violet">
-      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-50 ring-1 ring-slate-200/80 transition-colors group-hover:bg-violet-50 group-hover:ring-violet-200">
+    <span className="group inline-flex items-center gap-2.5 rounded-xl border border-slate-200/90 bg-surface/95 py-2 pl-2 pr-4 shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:border-violet-300 hover:shadow-glow-violet">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center icon-chip rounded-lg bg-slate-50 ring-1 ring-slate-200/80 transition-colors group-hover:ring-tint-200">
         {failed ? (
-          <Code2 className="h-4 w-4 text-violet-600" />
+          <Code2 className="h-4 w-4 text-accent-600" />
         ) : (
           <img
             src={techIconUrl(name)}

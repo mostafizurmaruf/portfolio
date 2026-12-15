@@ -38,7 +38,7 @@ export default async function Home() {
   };
 
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-white">
+    <div className="auto-dark relative min-h-screen overflow-x-hidden bg-page">
       <JsonLd data={personLd} />
       <AmbientBackground />
       <Navbar />

@@ -43,6 +43,13 @@ function lchToHex(lch: Lch): string {
     .join('')}`;
 }
 
+/** Not every hue can be vivid at every lightness; ease off until it fits the screen, so the hue never shifts. */
+function fitted(lch: Lch): string {
+  const out = { ...lch };
+  while (out.c > 0.005 && lchToLinear(out).some((v) => v < -0.001 || v > 1.001)) out.c -= 0.005;
+  return lchToHex(out);
+}
+
 function contrastWithWhite(hex: string) {
   const [r, g, b] = linearRgb(hex);
   return 1.05 / (0.2126 * r + 0.7152 * g + 0.0722 * b + 0.05);
@@ -91,12 +98,21 @@ export function buildBright(brand: string): Record<number, string> {
   const vivid = l > 0 ? Math.min(1, c / l / 0.52) : 0;
   return Object.fromEntries(
     Object.entries(brights).map(([shade, [bl, bc]]) => {
-      const lch = { l: bl, c: bc * vivid, h };
-      // Not every hue can be this vivid on screen; ease off until it fits, so the hue never shifts
-      while (lch.c > 0.005 && lchToLinear(lch).some((v) => v < -0.001 || v > 1.001)) lch.c -= 0.005;
-      return [shade, lchToHex(lch)];
+      return [shade, fitted({ l: bl, c: bc * vivid, h })];
     }),
   );
+}
+
+/**
+ * Brand shades for dark mode. A very dark brand color would vanish on a dark page, so
+ * buttons and panels are lifted to a visible lightness; white text still reads on them.
+ */
+function buildDarkShades(brand: string): Record<number, string> {
+  const base = hexToLch(readableBrand(brand));
+  const vivid = base.l > 0 ? Math.min(1, base.c / base.l / 0.52) : 0;
+  const shade = (l: number) => fitted({ l, c: Math.max(base.c, 0.2 * vivid), h: base.h });
+  const l = Math.max(base.l, 0.4);
+  return { 500: shade(Math.max(base.l, 0.48)), 600: shade(l), 700: shade(Math.max(base.l - 0.04, 0.46)) };
 }
 
 /** CSS variables that override Tailwind's violet and indigo, the site's accent classes. */
@@ -106,6 +122,7 @@ export function themeVars(brand: string): Record<string, string> {
       [`--color-violet-${shade}`, hex],
       [`--color-indigo-${shade}`, hex],
     ]),
+    ...Object.entries(buildDarkShades(brand)).map(([shade, hex]) => [`--brand-dark-${shade}`, hex]),
     ...Object.entries(buildBright(brand)).map(([shade, hex]) => [`--color-bright-${shade}`, hex]),
   ]);
 }

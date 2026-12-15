@@ -21,7 +21,7 @@ export default async function ProjectsPage() {
   const [initial, contact] = await Promise.all([getProjectsPage(0, PAGE_SIZE), getContact()]);
 
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-white">
+    <div className="auto-dark relative min-h-screen overflow-x-hidden bg-page">
       <AmbientBackground />
       <Navbar />
       <main>
