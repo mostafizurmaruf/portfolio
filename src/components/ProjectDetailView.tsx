@@ -56,7 +56,7 @@ function CaseHero({ project }: { project: Project }) {
   const mouseY = useMotionValue(40);
   const smoothX = useSpring(mouseX, { stiffness: 90, damping: 24 });
   const smoothY = useSpring(mouseY, { stiffness: 90, damping: 24 });
-  const spotlight = useMotionTemplate`radial-gradient(520px circle at ${smoothX}% ${smoothY}%, rgba(124, 58, 237, 0.12), transparent 70%)`;
+  const spotlight = useMotionTemplate`radial-gradient(520px circle at ${smoothX}% ${smoothY}%, color-mix(in srgb, var(--color-violet-600) 12%, transparent), transparent 70%)`;
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -118,8 +118,8 @@ function CaseHero({ project }: { project: Project }) {
             className="mt-6 max-w-5xl font-display text-[2.75rem] font-bold leading-[1.04] tracking-tight text-ink-900 sm:text-6xl lg:text-[5rem] xl:text-[6rem]"
           >
             {leading && <>{leading} </>}
-            <span className="relative inline-block overflow-hidden pb-2">
-              <span className="relative z-10 bg-gradient-to-br from-violet-700 via-violet-600 to-violet-500 bg-clip-text text-transparent">
+            <span className="relative inline-block overflow-hidden pb-[0.12em] align-top">
+              <span className="relative z-10 bg-gradient-to-br from-bright-700 via-bright-600 to-bright-500 bg-clip-text text-transparent">
                 {lastWord}
               </span>
               <motion.span
@@ -137,7 +137,7 @@ function CaseHero({ project }: { project: Project }) {
                 animate={{ pathLength: 1 }}
                 transition={{ duration: 1.1, delay: 0.9, ease: 'easeInOut' }}
               >
-                <motion.path d="M3 13 Q150 3 297 11" stroke="#C4B5FD" strokeWidth="4" strokeLinecap="round" />
+                <motion.path d="M3 13 Q150 3 297 11" className="stroke-violet-300" strokeWidth="4" strokeLinecap="round" />
               </motion.svg>
             </span>
           </motion.h1>

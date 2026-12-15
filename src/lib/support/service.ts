@@ -296,7 +296,7 @@ async function notifyAdmin(customer: SupportCustomer, message: SupportMessage) {
   if (recently(customer.adminReadAt, ADMIN_VIEWING_MS) || recently(customer.adminEmailedAt, EMAIL_COOLDOWN_MS)) return;
 
   await prisma.supportCustomer.update({ where: { id: customer.id }, data: { adminEmailedAt: new Date() } });
-  const { text, html } = renderMail({
+  const { text, html } = await renderMail({
     heading: `New message from ${customer.envatoUsername}`,
     intro: `${customer.envatoUsername}${customer.email ? ` (${customer.email})` : ''} wrote in the support inbox:`,
     quote: excerpt(message),
@@ -313,7 +313,7 @@ async function notifyCustomer(customer: SupportCustomer, message: SupportMessage
 
   await prisma.supportCustomer.update({ where: { id: customer.id }, data: { customerEmailedAt: new Date() } });
   const token = await createLinkToken(customer.id);
-  const { text, html } = renderMail({
+  const { text, html } = await renderMail({
     heading: 'You have a new reply',
     intro: `Hi ${customer.envatoUsername}, support replied to your message:`,
     quote: excerpt(message),

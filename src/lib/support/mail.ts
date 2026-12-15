@@ -1,4 +1,6 @@
 import nodemailer, { type Transporter } from 'nodemailer';
+import { getTheme } from '@/lib/data';
+import { buildPalette } from '@/lib/theme';
 
 /**
  * Sends e-mail through SMTP (cPanel mail works). Without SMTP_HOST the
@@ -43,22 +45,23 @@ const escapeHtml = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 
 /** A minimal, mail-client-safe layout: heading, quoted message, one button. */
-export function renderMail({ heading, intro, quote, buttonLabel, buttonUrl, footer }: {
+export async function renderMail({ heading, intro, quote, buttonLabel, buttonUrl, footer }: {
   heading: string;
   intro: string;
   quote: string;
   buttonLabel: string;
   buttonUrl: string;
   footer: string;
-}): { text: string; html: string } {
+}): Promise<{ text: string; html: string }> {
+  const palette = buildPalette((await getTheme()).brandColor);
   const text = `${heading}\n\n${intro}\n\n> ${quote.split('\n').join('\n> ')}\n\n${buttonLabel}: ${buttonUrl}\n\n${footer}`;
   const html = `<!doctype html><html><body style="margin:0;background:#f4f2fb;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#1e1b2e">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:32px 16px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border-radius:14px;border:1px solid #e7e3f5">
 <tr><td style="padding:28px 28px 8px"><h1 style="margin:0;font-size:20px">${escapeHtml(heading)}</h1>
 <p style="margin:12px 0 0;font-size:15px;line-height:1.55;color:#4a4560">${escapeHtml(intro)}</p></td></tr>
-<tr><td style="padding:16px 28px"><div style="border-left:3px solid #7c3aed;background:#f7f4ff;padding:12px 14px;border-radius:6px;font-size:14px;line-height:1.55;white-space:pre-wrap">${escapeHtml(quote)}</div></td></tr>
-<tr><td style="padding:8px 28px 28px"><a href="${escapeHtml(buttonUrl)}" style="display:inline-block;background:#7c3aed;color:#ffffff;text-decoration:none;font-weight:600;font-size:14px;padding:11px 20px;border-radius:9px">${escapeHtml(buttonLabel)}</a>
+<tr><td style="padding:16px 28px"><div style="border-left:3px solid ${palette[600]};background:${palette[50]};padding:12px 14px;border-radius:6px;font-size:14px;line-height:1.55;white-space:pre-wrap">${escapeHtml(quote)}</div></td></tr>
+<tr><td style="padding:8px 28px 28px"><a href="${escapeHtml(buttonUrl)}" style="display:inline-block;background:${palette[600]};color:#ffffff;text-decoration:none;font-weight:600;font-size:14px;padding:11px 20px;border-radius:9px">${escapeHtml(buttonLabel)}</a>
 <p style="margin:20px 0 0;font-size:12px;color:#8a85a0">${escapeHtml(footer)}</p></td></tr>
 </table></td></tr></table></body></html>`;
   return { text, html };

@@ -87,8 +87,8 @@ export function Footer({ contact, name }: { contact: ContactData; name: string }
               </span>
             </Link>
             <p className="mt-4 max-w-md text-base leading-relaxed text-ink-600 sm:text-lg">
-              Full-Stack Web &amp; Mobile Developer crafting fast, polished, production-ready
-              software with React, Flutter, and scalable backends.
+              I&apos;m a full-stack developer. I build websites and mobile apps with React, Flutter
+              and Laravel. Got an idea? Let&apos;s build it together.
             </p>
             <div className="mt-5 flex items-center gap-2 text-base text-ink-500">
               <MapPin className="h-4 w-4 text-violet-600" />
@@ -129,7 +129,7 @@ export function Footer({ contact, name }: { contact: ContactData; name: string }
           <p className="text-sm text-ink-500 sm:text-base">
             © {new Date().getFullYear()} {name}. All rights reserved.
           </p>
-          <p className="text-sm text-ink-500 sm:text-base">Built with React &amp; Next.js</p>
+          <p className="text-sm text-ink-500 sm:text-base">Built with ❤️ &amp; Care</p>
         </div>
       </div>
 

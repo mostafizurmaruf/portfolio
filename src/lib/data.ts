@@ -1,7 +1,8 @@
 import { cache } from 'react';
 import { prisma } from './prisma';
 import { defaultAbout, defaultContact } from './defaults';
-import type { AboutData, ContactData, ExperienceItem, Project } from './types';
+import { defaultBrandColor } from './theme';
+import type { AboutData, ContactData, ExperienceItem, Project, ThemeData } from './types';
 import type {
   About as AboutRow,
   Contact as ContactRow,
@@ -83,6 +84,17 @@ export const getAbout = cache(async () =>
 export const getContact = cache(async () =>
   toContact(await prisma.contact.findUnique({ where: { id: 1 } })),
 );
+
+/** Every page needs the theme, so a database problem falls back to the default color. */
+export const getTheme = cache(async (): Promise<ThemeData> => {
+  try {
+    const row = await prisma.theme.findUnique({ where: { id: 1 } });
+    return { brandColor: row?.brandColor ?? defaultBrandColor };
+  } catch (err) {
+    console.error('[theme] could not load the brand color', err);
+    return { brandColor: defaultBrandColor };
+  }
+});
 
 export const getProjects = cache(async () =>
   (await prisma.project.findMany({ orderBy: order })).map(toProject),

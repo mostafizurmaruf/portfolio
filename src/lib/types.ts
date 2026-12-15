@@ -34,6 +34,10 @@ export type ContactData = {
   socials: SocialLink[];
 };
 
+export type ThemeData = {
+  brandColor: string; // #RRGGBB
+};
+
 export type Project = {
   id?: number;
   slug: string;

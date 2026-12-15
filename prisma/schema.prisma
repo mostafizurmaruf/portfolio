@@ -33,6 +33,13 @@ model Contact {
   updatedAt DateTime @updatedAt
 }
 
+// Site colors (singleton row, id = 1)
+model Theme {
+  id         Int      @id @default(1)
+  brandColor String   @default("#2B004F") @db.VarChar(7)
+  updatedAt  DateTime @updatedAt
+}
+
 enum Device {
   desktop
   mobile

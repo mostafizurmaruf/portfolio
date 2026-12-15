@@ -13,6 +13,7 @@ import {
   LogOut,
   Mail,
   Menu,
+  Palette,
   UserRound,
   X,
   type LucideIcon,
@@ -41,7 +42,10 @@ const groups: { title: string; items: NavItem[] }[] = [
   },
   {
     title: 'Settings',
-    items: [{ href: '/settings/account', label: 'Account', icon: KeyRound }],
+    items: [
+      { href: '/settings/theme', label: 'Theme', icon: Palette },
+      { href: '/settings/account', label: 'Account', icon: KeyRound },
+    ],
   },
 ];
 

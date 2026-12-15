@@ -27,6 +27,10 @@ export const contactSchema = z.object({
     .default([]),
 });
 
+export const themeSchema = z.object({
+  brandColor: str.regex(/^#[0-9a-fA-F]{6}$/, 'Use a 6-digit color code like #2B004F').toUpperCase(),
+});
+
 export const projectSchema = z.object({
   slug: req('Slug')
     .max(191)

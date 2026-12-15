@@ -66,7 +66,7 @@ export function Hero() {
             <span className="block whitespace-nowrap">Digital Dreams</span>{' '}
             Into{' '}
             <span className="relative inline-block overflow-hidden pb-[0.12em] align-top">
-              <span className="relative z-10 bg-gradient-to-br from-violet-700 via-violet-600 to-violet-500 bg-clip-text text-transparent">
+              <span className="relative z-10 bg-gradient-to-br from-bright-700 via-bright-600 to-bright-500 bg-clip-text text-transparent">
                 Reality
               </span>
               <motion.span
@@ -83,16 +83,15 @@ export function Hero() {
                 animate={{ pathLength: 1 }}
                 transition={{ duration: 1.1, delay: 0.9, ease: 'easeInOut' }}
               >
-                <motion.path d="M3 13 Q150 3 297 11" stroke="#C4B5FD" strokeWidth="4" strokeLinecap="round" />
+                <motion.path d="M3 13 Q150 3 297 11" className="stroke-violet-300" strokeWidth="4" strokeLinecap="round" />
               </motion.svg>
             </span>
             .
           </motion.h1>
 
           <motion.p variants={item} className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-700 sm:text-xl">
-            Full-Stack Developer specializing in React, Flutter, Laravel and scalable backend
-            architecture. I turn ambitious product ideas into polished, production-ready
-            software — end to end.
+            I&apos;m a full-stack developer. I build websites and mobile apps with React, Flutter
+            and Laravel. Got an idea? Let&apos;s build it together.
           </motion.p>
 
           <motion.div variants={item} className="mt-8 flex flex-wrap items-center gap-4">
@@ -271,7 +270,7 @@ function HeroBackground({
   smoothX: ReturnType<typeof useSpring>;
   smoothY: ReturnType<typeof useSpring>;
 }) {
-  const spotlight = useMotionTemplate`radial-gradient(520px circle at ${smoothX}% ${smoothY}%, rgba(124, 58, 237, 0.12), transparent 70%)`;
+  const spotlight = useMotionTemplate`radial-gradient(520px circle at ${smoothX}% ${smoothY}%, color-mix(in srgb, var(--color-violet-600) 12%, transparent), transparent 70%)`;
 
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 z-0 overflow-hidden mask-fade-b">
@@ -301,8 +300,8 @@ function HeroBackground({
           transition={{ duration: 28, repeat: Infinity, ease: 'linear' }}
           className="absolute right-[4%] top-1/2 hidden h-[34rem] w-[34rem] -translate-y-1/2 rounded-full border border-dashed border-violet-300/60 lg:block"
         >
-          <span className="absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full bg-violet-500 shadow-[0_0_14px_rgba(124,58,237,0.8)]" />
-          <span className="absolute -bottom-1.5 left-1/2 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-indigo-500 shadow-[0_0_12px_rgba(99,102,241,0.7)]" />
+          <span className="absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full bg-violet-500 shadow-[0_0_14px_var(--color-violet-500)]" />
+          <span className="absolute -bottom-1.5 left-1/2 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-indigo-500 shadow-[0_0_12px_var(--color-indigo-500)]" />
         </motion.div>
         <motion.div
           animate={{ rotate: -360 }}
