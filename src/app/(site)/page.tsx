@@ -7,13 +7,14 @@ import { Experience } from '@/components/Experience';
 import { About } from '@/components/About';
 import { Footer } from '@/components/Footer';
 import { getAbout, getContact, getExperiences, getProjects } from '@/lib/data';
+import { newShuffleSeed, shuffleProjects } from '@/lib/shuffle';
 import { owner, siteDescription, siteUrl } from '@/data/site';
 import { JsonLd } from '@/lib/json-ld';
 
 // Content is edited from /settings, so render from the database on each request.
 export const dynamic = 'force-dynamic';
 
-// The home page shows the first few projects; the rest live on /projects.
+// The home page shows a few projects, picked at random on each visit; the rest live on /projects.
 const HOME_PROJECT_COUNT = 4;
 
 export default async function Home() {
@@ -44,7 +45,7 @@ export default async function Home() {
       <Navbar />
       <main>
         <Hero />
-        <Projects projects={projects.slice(0, HOME_PROJECT_COUNT)} total={projects.length} />
+        <Projects projects={shuffleProjects(projects, newShuffleSeed()).slice(0, HOME_PROJECT_COUNT)} total={projects.length} />
         <ToolsMarquee />
         <Experience experiences={experiences} />
         <About about={about} name={owner.name} role={owner.role} />

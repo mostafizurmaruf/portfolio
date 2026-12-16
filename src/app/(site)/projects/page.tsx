@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { getContact, getProjectsPage } from '@/lib/data';
+import { newShuffleSeed } from '@/lib/shuffle';
 import { owner } from '@/data/site';
 import { AmbientBackground } from '@/components/AmbientBackground';
 import { Navbar } from '@/components/Navbar';
@@ -18,14 +19,15 @@ export const metadata: Metadata = {
 };
 
 export default async function ProjectsPage() {
-  const [initial, contact] = await Promise.all([getProjectsPage(0, PAGE_SIZE), getContact()]);
+  const seed = newShuffleSeed();
+  const [initial, contact] = await Promise.all([getProjectsPage(0, PAGE_SIZE, seed), getContact()]);
 
   return (
     <div className="auto-dark relative min-h-screen overflow-x-hidden bg-page">
       <AmbientBackground />
       <Navbar />
       <main>
-        <ProjectsArchive initial={initial} pageSize={PAGE_SIZE} />
+        <ProjectsArchive initial={initial} seed={seed} pageSize={PAGE_SIZE} />
       </main>
       <Footer contact={contact} name={owner.name} />
     </div>

@@ -2,6 +2,7 @@ import { cache } from 'react';
 import { prisma } from './prisma';
 import { defaultAbout, defaultContact } from './defaults';
 import { defaultBrandColor } from './theme';
+import { shuffleProjects } from './shuffle';
 import type { AboutData, ContactData, ExperienceItem, Project, ThemeData } from './types';
 import type {
   About as AboutRow,
@@ -100,8 +101,21 @@ export const getProjects = cache(async () =>
   (await prisma.project.findMany({ orderBy: order })).map(toProject),
 );
 
-/** One page of projects, for the infinite-scroll /projects page. */
-export async function getProjectsPage(offset: number, limit: number) {
+/**
+ * One page of projects, for the infinite-scroll /projects page. With a `seed`
+ * the order is random; pass the same seed for every page of one visit.
+ */
+export async function getProjectsPage(offset: number, limit: number, seed?: number) {
+  if (seed !== undefined) {
+    const all = shuffleProjects(await getProjects(), seed);
+    const nextOffset = offset + limit;
+    return {
+      projects: all.slice(offset, nextOffset),
+      total: all.length,
+      nextOffset: nextOffset < all.length ? nextOffset : null,
+    };
+  }
+
   const [rows, total] = await Promise.all([
     prisma.project.findMany({ orderBy: order, skip: offset, take: limit }),
     prisma.project.count(),

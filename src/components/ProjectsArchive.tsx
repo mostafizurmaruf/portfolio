@@ -8,9 +8,11 @@ import { WorkCard } from './Projects';
 
 type Page = { projects: Project[]; total: number; nextOffset: number | null };
 
-export function ProjectsArchive({ initial, pageSize }: { initial: Page; pageSize: number }) {
+export function ProjectsArchive({ initial, seed, pageSize }: { initial: Page; seed: number; pageSize: number }) {
   const [projects, setProjects] = useState(initial.projects);
   const [nextOffset, setNextOffset] = useState(initial.nextOffset);
+  // Keep the first seed, so every page comes from the same shuffled order.
+  const [orderSeed] = useState(seed);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
   const sentinel = useRef<HTMLDivElement>(null);
@@ -22,7 +24,7 @@ export function ProjectsArchive({ initial, pageSize }: { initial: Page; pageSize
     setLoading(true);
     setError(false);
     try {
-      const res = await fetch(`/api/projects?offset=${nextOffset}&limit=${pageSize}`);
+      const res = await fetch(`/api/projects?offset=${nextOffset}&limit=${pageSize}&seed=${orderSeed}`);
       if (!res.ok) throw new Error(String(res.status));
       const page: Page = await res.json();
       setProjects((prev) => {
@@ -37,7 +39,7 @@ export function ProjectsArchive({ initial, pageSize }: { initial: Page; pageSize
       inFlight.current = false;
       setLoading(false);
     }
-  }, [nextOffset, pageSize]);
+  }, [nextOffset, pageSize, orderSeed]);
 
   useEffect(() => {
     const el = sentinel.current;
