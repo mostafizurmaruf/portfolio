@@ -2,7 +2,8 @@
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence } from 'framer-motion';
+import * as motion from 'framer-motion/m';
 import { ArrowUp, ArrowUpRight, FileText, Heart, Mail, MapPin, MessageCircle } from 'lucide-react';
 import { getIcon } from '@/lib/icons';
 import type { ContactData } from '@/lib/types';
@@ -97,9 +98,9 @@ export function Footer({ contact, name }: { contact: ContactData; name: string }
           </div>
 
           <div>
-            <h4 className="font-display text-base font-semibold uppercase tracking-wider text-ink-900 sm:text-lg">
+            <h3 className="font-display text-base font-semibold uppercase tracking-wider text-ink-900 sm:text-lg">
               Connect
-            </h4>
+            </h3>
             <div className="mt-4 flex flex-wrap gap-3">
               {contact.socials.map((social) => {
                 const Icon = getIcon(social.icon);

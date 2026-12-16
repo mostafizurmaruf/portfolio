@@ -1,6 +1,7 @@
 "use client";
 import { useRef } from 'react';
-import { motion, useScroll, useSpring } from 'framer-motion';
+import { useScroll, useSpring } from 'framer-motion';
+import * as motion from 'framer-motion/m';
 import type { ExperienceItem } from '@/lib/types';
 import { SectionHeading } from '@/components/SectionHeading';
 

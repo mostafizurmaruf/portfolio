@@ -1,6 +1,7 @@
 "use client";
 import Link from 'next/link';
-import { motion } from 'framer-motion';
+import * as motion from 'framer-motion/m';
+import { SiteImage } from './SiteImage';
 import { ArrowUpRight, Sparkles } from 'lucide-react';
 import type { Project } from '@/lib/types';
 
@@ -106,18 +107,20 @@ export function WorkCard({ project, index }: { project: Project; index: number }
         {/* Project cover image */}
         {/* 16:10 matches generated covers; other ratios (e.g. phone shots) are shown whole over a blurred copy. */}
         <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-white/10 bg-[#12121A] transition-colors duration-300 group-hover:border-violet-500/40">
-          <img
+          <SiteImage
             src={project.cover}
             alt=""
             aria-hidden
-            loading="lazy"
+            width={64}
+            height={40}
             className="absolute inset-0 h-full w-full scale-110 object-cover opacity-50 blur-2xl"
           />
-          <img
+          <SiteImage
             src={project.cover}
             alt={project.title}
-            loading="lazy"
-            className="relative h-full w-full object-contain transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+            fill
+            sizes="(min-width: 1440px) 670px, (min-width: 768px) 46vw, 92vw"
+            className="object-contain transition-transform duration-700 ease-out group-hover:scale-[1.04]"
           />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090E]/60 via-transparent to-transparent opacity-70 transition-opacity duration-500 group-hover:opacity-85" />
         </div>
@@ -130,7 +133,7 @@ export function WorkCard({ project, index }: { project: Project; index: number }
           <span className="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-slate-300 transition-colors group-hover:border-violet-400/40">
             {categoryTag}
           </span>
-          <span className="ml-auto font-mono text-xs font-medium text-slate-500">
+          <span className="ml-auto font-mono text-xs font-medium text-slate-400">
             {project.year}
           </span>
         </div>

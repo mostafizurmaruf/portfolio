@@ -1,5 +1,6 @@
 "use client";
-import { motion } from 'framer-motion';
+import * as motion from 'framer-motion/m';
+import { SiteImage } from '@/components/SiteImage';
 import { CheckCircle2, Layers, MapPin } from 'lucide-react';
 import { SectionHeading } from '@/components/SectionHeading';
 import { getIcon } from '@/lib/icons';
@@ -33,9 +34,11 @@ export function About({ about, name, role }: { about: AboutData; name: string; r
                   <div className="relative shrink-0">
                     <div className="absolute -inset-1.5 -z-10 rounded-2xl bg-gradient-to-br from-violet-300/40 to-tint-100/20 blur-xl" />
                     <div className="h-20 w-20 overflow-hidden rounded-2xl border border-slate-200 shadow-soft sm:h-24 sm:w-24">
-                      <img
+                      <SiteImage
                         src={about.avatarUrl}
                         alt={name}
+                        width={96}
+                        height={96}
                         className="h-full w-full object-cover"
                       />
                     </div>
@@ -65,7 +68,7 @@ export function About({ about, name, role }: { about: AboutData; name: string; r
 
             {/* Principles */}
             <div className="mt-8 border-t border-slate-100 pt-6">
-              <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-ink-400">
+              <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-ink-500">
                 How I work
               </p>
               <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -106,7 +109,7 @@ export function About({ about, name, role }: { about: AboutData; name: string; r
                       <span className="flex h-9 w-9 shrink-0 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-tint-50 text-accent-600">
                         <Icon className="h-5 w-5" />
                       </span>
-                      <span className="text-[11px] font-medium leading-tight text-ink-400 sm:text-xs">{card.sub}</span>
+                      <span className="text-[11px] font-medium leading-tight text-ink-500 sm:text-xs">{card.sub}</span>
                     </div>
                     <div className="mt-4 sm:mt-5">
                       <div className="font-display text-2xl font-bold tracking-tight text-ink-900 sm:text-4xl">

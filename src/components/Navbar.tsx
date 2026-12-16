@@ -3,7 +3,8 @@ import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence } from 'framer-motion';
+import * as motion from 'framer-motion/m';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { navLinks } from '@/data/site';
 
@@ -51,11 +52,8 @@ export function Navbar() {
 
   return (
     <>
-      <motion.header
-        initial={{ y: -80, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] as const }}
-        className="fixed inset-x-0 top-0 z-50"
+      <header
+        className="fixed inset-x-0 top-0 z-50 motion-safe:animate-drop"
       >
         <div
           className={`flex w-full items-center justify-between border-b px-5 transition-all duration-300 sm:px-8 lg:px-14 xl:px-20 ${
@@ -72,7 +70,7 @@ export function Navbar() {
                 width={36}
                 height={36}
                 className="h-full w-full object-cover"
-                priority
+                loading="eager"
               />
               <span className="absolute -inset-0.5 -z-10 rounded-xl bg-violet-400/40 opacity-0 blur transition group-hover:opacity-100" />
             </span>
@@ -122,7 +120,7 @@ export function Navbar() {
             </button>
           </div>
         </div>
-      </motion.header>
+      </header>
 
       <AnimatePresence>
         {open && (

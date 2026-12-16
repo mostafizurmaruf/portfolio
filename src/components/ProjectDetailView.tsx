@@ -2,7 +2,6 @@
 import { useRef } from 'react';
 import Link from 'next/link';
 import {
-  motion,
   useMotionTemplate,
   useMotionValue,
   useScroll,
@@ -10,6 +9,8 @@ import {
   useTransform,
   type MotionValue,
 } from 'framer-motion';
+import * as motion from 'framer-motion/m';
+import { SiteImage } from './SiteImage';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -179,7 +180,7 @@ function CaseHero({ project }: { project: Project }) {
               { label: 'Year', value: project.year },
             ].map((meta) => (
               <div key={meta.label}>
-                <dt className="text-sm font-semibold uppercase tracking-widest text-ink-400">{meta.label}</dt>
+                <dt className="text-sm font-semibold uppercase tracking-widest text-ink-500">{meta.label}</dt>
                 <dd className="mt-2 font-display text-lg font-semibold text-ink-900 sm:text-xl lg:text-2xl">{meta.value}</dd>
               </div>
             ))}
@@ -231,14 +232,22 @@ function BrowserStage({ project }: { project: Project }) {
           <span className="h-3 w-3 rounded-full bg-amber-400" />
           <span className="h-3 w-3 rounded-full bg-emerald-400" />
         </div>
-        <div className="mx-auto flex max-w-sm flex-1 items-center justify-center gap-1.5 rounded-lg bg-surface px-3 py-1 font-mono text-xs text-ink-400 ring-1 ring-slate-200">
+        <div className="mx-auto flex max-w-sm flex-1 items-center justify-center gap-1.5 rounded-lg bg-surface px-3 py-1 font-mono text-xs text-ink-500 ring-1 ring-slate-200">
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
           {host}
         </div>
         <div className="hidden w-[52px] sm:block" />
       </div>
       {/* Show the whole cover at its own aspect ratio — no crop. */}
-      <img src={project.cover} alt={project.title} className="block h-auto w-full" />
+      <SiteImage
+        src={project.cover}
+        alt={project.title}
+        width={1600}
+        height={1000}
+        sizes="(min-width: 1280px) 1200px, 95vw"
+        loading="eager"
+        className="block h-auto w-full"
+      />
     </div>
   );
 }
@@ -247,13 +256,13 @@ function PhoneStage({ cover, title, imageY }: { cover: string; title: string; im
   return (
     <div className="relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden rounded-[1.5rem] sm:aspect-[21/10]">
       {/* Blurred backdrop */}
-      <motion.img
+      <motion.div
         style={{ y: imageY }}
-        src={cover}
-        alt=""
         aria-hidden
-        className="absolute inset-0 h-[116%] w-full -translate-y-[8%] scale-110 object-cover opacity-60 blur-2xl"
-      />
+        className="absolute inset-0 h-[116%] w-full -translate-y-[8%] scale-110 opacity-60 blur-2xl"
+      >
+        <SiteImage src={cover} alt="" width={128} height={80} className="h-full w-full object-cover" />
+      </motion.div>
       <div className="absolute inset-0 grid-bg opacity-30" />
       {/* Phone */}
       <motion.div
@@ -262,7 +271,14 @@ function PhoneStage({ cover, title, imageY }: { cover: string; title: string; im
         className="relative z-10 h-[86%] aspect-[9/19] rounded-[2.2rem] border-[6px] border-night bg-night shadow-2xl"
       >
         <span className="absolute left-1/2 top-2 z-10 h-4 w-16 -translate-x-1/2 rounded-full bg-night" />
-        <img src={cover} alt={title} className="h-full w-full rounded-[1.7rem] object-cover" />
+        <SiteImage
+          src={cover}
+          alt={title}
+          fill
+          sizes="(min-width: 1024px) 280px, 45vw"
+          loading="eager"
+          className="rounded-[1.7rem] object-cover"
+        />
       </motion.div>
     </div>
   );
@@ -314,7 +330,7 @@ function CaseBody({ project }: { project: Project }) {
           <Chapter id="challenge" n={2} title="Challenge → Outcome">
             <div className="relative grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
               <div className="rounded-3xl border border-slate-200 bg-slate-50/80 p-7 sm:p-8">
-                <span className="text-xs font-semibold uppercase tracking-widest text-ink-400">Before</span>
+                <span className="text-xs font-semibold uppercase tracking-widest text-ink-500">Before</span>
                 <p className="mt-4 text-base leading-relaxed text-ink-700 sm:text-lg">{project.challenge}</p>
               </div>
               <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-violet-600 via-violet-500 to-indigo-600 p-7 text-white shadow-glow-violet sm:p-8">
@@ -380,11 +396,13 @@ function NextProject({ nextProject }: { nextProject: Project }) {
         href={`/projects/${nextProject.slug}`}
         className="always-dark group relative block overflow-hidden rounded-[2rem] border border-white/10 bg-[#09090E] text-white"
       >
-        <img
+        <SiteImage
           src={nextProject.cover}
           alt=""
           aria-hidden
-          className="absolute inset-0 h-full w-full object-cover opacity-30 transition-all duration-700 ease-out group-hover:scale-105 group-hover:opacity-45"
+          fill
+          sizes="95vw"
+          className="object-cover opacity-30 transition-all duration-700 ease-out group-hover:scale-105 group-hover:opacity-45"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#09090E] via-[#09090E]/80 to-transparent" />
         <div aria-hidden className="pointer-events-none absolute -left-20 -bottom-20 h-80 w-80 rounded-full bg-violet-600/30 blur-[120px]" />

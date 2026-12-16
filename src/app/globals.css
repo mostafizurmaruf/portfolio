@@ -36,6 +36,34 @@
   --animate-marquee: marquee 30s linear infinite;
   --animate-pulse-slow: pulse-slow 6s ease-in-out infinite;
   --animate-caret: caret 1s step-end infinite;
+  /* Entrances move but never start invisible, so the hero paints before any JavaScript runs */
+  --animate-rise: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  --animate-drop: drop 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-sheen: sheen 3.9s ease-in-out infinite;
+  --animate-glimmer: glimmer 5s ease-in-out infinite;
+
+  @keyframes rise {
+    from { translate: 0 22px; }
+  }
+
+  @keyframes drop {
+    from { translate: 0 -80px; }
+  }
+
+  @keyframes float {
+    50% { translate: 0 var(--float-by, -8px); }
+  }
+
+  @keyframes sheen {
+    0% { translate: -180% 0; }
+    67%, 100% { translate: 450% 0; }
+  }
+
+  @keyframes glimmer {
+    0%, 100% { opacity: var(--glimmer-from, 0.2); }
+    50% { opacity: var(--glimmer-to, 0.6); }
+  }
 
   @keyframes marquee {
     from { transform: translateX(0); }

@@ -1,19 +1,24 @@
 "use client";
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react';
 import Image from 'next/image';
-import { motion, useInView, useMotionValue, useSpring, useMotionTemplate } from 'framer-motion';
+import { useInView, useMotionValue, useSpring, useMotionTemplate } from 'framer-motion';
+import * as motion from 'framer-motion/m';
 import { ArrowRight, FolderGit2, Sparkles, Dot } from 'lucide-react';
 
 const workModes = ['Remote Work', 'Hybrid', 'On Site'];
 
-const container = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.09, delayChildren: 0.1 } },
+/** Hero entrance: pure CSS, one step later per row. */
+const riseDelay = (step: number) => ({ animationDelay: `${step * 0.09}s` });
+
+const DESKTOP = '(min-width: 768px)';
+const subscribeDesktop = (onChange: () => void) => {
+  const query = window.matchMedia(DESKTOP);
+  query.addEventListener('change', onChange);
+  return () => query.removeEventListener('change', onChange);
 };
-const item = {
-  hidden: { opacity: 0, y: 22 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] as const } },
-};
+/** False on phones and on the server. */
+const useIsDesktop = () =>
+  useSyncExternalStore(subscribeDesktop, () => window.matchMedia(DESKTOP).matches, () => false);
 
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -39,15 +44,10 @@ export function Hero() {
     >
       {inView && <HeroBackground smoothX={smoothX} smoothY={smoothY} />}
       <div className="relative z-10 my-auto grid w-full grid-cols-1 items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12 lg:px-14 xl:px-20">
-        <motion.div
-          variants={container}
-          initial="hidden"
-          animate="show"
-          className="lg:col-span-7"
-        >
-          <motion.div
-            variants={item}
-            className="inline-flex items-center gap-1.5 rounded-full border border-tint-200 bg-tint-50/80 px-3.5 py-1.5 text-sm font-medium text-accent-700 backdrop-blur"
+        <div className="lg:col-span-7">
+          <div
+            style={riseDelay(0)}
+            className="motion-safe:animate-rise inline-flex items-center gap-1.5 rounded-full border border-tint-200 bg-tint-50/80 px-3.5 py-1.5 text-sm font-medium text-accent-700 backdrop-blur"
           >
             <span className="relative flex h-2 w-2 shrink-0">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-violet-500 opacity-75" />
@@ -56,11 +56,11 @@ export function Hero() {
             <span className="whitespace-nowrap">Open for Opportunities</span>
             <Dot className="h-4 w-4 shrink-0 text-violet-400" />
             <Typewriter words={workModes} active={inView} />
-          </motion.div>
+          </div>
 
-          <motion.h1
-            variants={item}
-            className="mt-6 font-display text-[min(2.75rem,11.8vw)] font-bold leading-[1.04] tracking-tight text-ink-900 sm:text-6xl lg:text-[4rem] xl:text-[5.25rem]"
+          <h1
+            style={riseDelay(1)}
+            className="motion-safe:animate-rise mt-6 font-display text-[min(2.75rem,11.8vw)] font-bold leading-[1.04] tracking-tight text-ink-900 sm:text-6xl lg:text-[4rem] xl:text-[5.25rem]"
           >
             Turn Your{' '}
             <span className="block whitespace-nowrap">Digital Dreams</span>{' '}
@@ -69,11 +69,9 @@ export function Hero() {
               <span className="relative z-10 bg-gradient-to-br from-bright-700 via-bright-600 to-bright-500 bg-clip-text text-transparent">
                 Reality
               </span>
-              <motion.span
+              <span
                 aria-hidden
-                className="pointer-events-none absolute inset-y-0 left-0 z-20 skew-x-[-20deg] w-1/3 bg-gradient-to-r from-transparent via-sheen to-transparent"
-                animate={{ x: ['-180%', '450%'] }}
-                transition={{ duration: 2.6, repeat: Infinity, repeatDelay: 1.3, ease: 'easeInOut' }}
+                className="pointer-events-none absolute inset-y-0 left-0 z-20 w-1/3 -translate-x-[180%] bg-gradient-to-r from-transparent via-sheen to-transparent motion-safe:animate-sheen"
               />
               <motion.svg
                 className="pointer-events-none absolute -bottom-1 left-0 z-0 w-full"
@@ -87,14 +85,20 @@ export function Hero() {
               </motion.svg>
             </span>
             .
-          </motion.h1>
+          </h1>
 
-          <motion.p variants={item} className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-700 sm:text-xl">
+          <p
+            style={riseDelay(2)}
+            className="motion-safe:animate-rise mt-6 max-w-2xl text-lg leading-relaxed text-ink-700 sm:text-xl"
+          >
             I&apos;m a full-stack developer. I build websites and mobile apps with React, Flutter
             and Laravel. Got an idea? Let&apos;s build it together.
-          </motion.p>
+          </p>
 
-          <motion.div variants={item} className="mt-8 flex flex-wrap items-center gap-4">
+          <div
+            style={riseDelay(3)}
+            className="motion-safe:animate-rise mt-8 flex flex-wrap items-center gap-4"
+          >
             <a
               href="#projects"
               className="group relative inline-flex items-center gap-2 overflow-hidden rounded-xl bg-gradient-to-br from-violet-600 to-violet-500 px-6 py-3.5 text-sm font-semibold text-white shadow-glow-violet transition-transform hover:scale-[1.03] active:scale-95"
@@ -110,11 +114,11 @@ export function Hero() {
               Hire Me
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </a>
-          </motion.div>
+          </div>
 
-          <motion.div
-            variants={item}
-            className="mt-10 grid grid-cols-3 sm:mt-12 sm:flex sm:flex-wrap sm:items-center sm:gap-x-8 sm:gap-y-4"
+          <div
+            style={riseDelay(4)}
+            className="motion-safe:animate-rise mt-10 grid grid-cols-3 sm:mt-12 sm:flex sm:flex-wrap sm:items-center sm:gap-x-8 sm:gap-y-4"
           >
             {[
               { value: '5+', label: 'Years building' },
@@ -129,33 +133,25 @@ export function Hero() {
                 <span className="text-xs leading-tight text-ink-500 sm:max-w-[6.5rem] sm:text-[15px]">{stat.label}</span>
               </div>
             ))}
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
 
         {/* Visual */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.92 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.9, delay: 0.3, ease: [0.16, 1, 0.3, 1] as const }}
-          className="relative lg:col-span-5"
-        >
+        <div className="relative motion-safe:animate-rise lg:col-span-5">
           <div className="relative mx-auto max-w-md lg:max-w-lg xl:max-w-xl">
             {/* Ambient violet glow */}
             <div className="absolute -inset-6 -z-10 rounded-[2.5rem] bg-gradient-to-br from-violet-400/40 via-indigo-300/30 to-tint-100/20 blur-3xl" />
 
             {/* Portrait frame with theme-matched animated backdrop */}
-            <motion.div
-              animate={{ y: [0, -8, 0] }}
-              transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-              className="group relative overflow-hidden rounded-[2rem] border border-tint-200/80 bg-gradient-to-br from-violet-600 via-violet-500 to-indigo-600 pt-4 shadow-card-hover"
+            <div
+              className="group motion-safe:animate-float relative overflow-hidden rounded-[2rem] border border-tint-200/80 bg-gradient-to-br from-violet-600 via-violet-500 to-indigo-600 pt-4 shadow-card-hover"
             >
               {/* Subtle grid & animated inner aura */}
               <div className="pointer-events-none absolute inset-0 grid-bg opacity-20" />
-              <motion.div
+              <div
                 aria-hidden
-                animate={{ opacity: [0.45, 0.75, 0.45] }}
-                transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-                className="pointer-events-none absolute left-1/2 top-1/3 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/25 blur-3xl"
+                style={{ '--glimmer-from': 0.45, '--glimmer-to': 0.75 } as CSSProperties}
+                className="pointer-events-none animate-glimmer absolute left-1/2 top-1/3 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/25 blur-3xl"
               />
 
               {/* Portrait image */}
@@ -165,7 +161,9 @@ export function Hero() {
                   alt="Mostafizur Rahman Maruf"
                   width={559}
                   height={673}
-                  priority
+                  sizes="(min-width: 640px) 450px, 90vw"
+                  loading="eager"
+                  fetchPriority="high"
                   className="h-full w-full origin-bottom object-contain object-bottom transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 />
               </div>
@@ -183,31 +181,29 @@ export function Hero() {
                   Available
                 </span>
               </div>
-            </motion.div>
+            </div>
 
             {/* Floating chips */}
-            <motion.div
-              animate={{ y: [0, 12, 0] }}
-              transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-              className="absolute -left-6 bottom-20 z-20 hidden rounded-xl border border-slate-200 bg-surface/95 px-3.5 py-2.5 shadow-soft sm:block"
+            <div
+              style={{ '--float-by': '12px', animationDuration: '5s', animationDelay: '1s' } as CSSProperties}
+              className="motion-safe:animate-float absolute -left-6 bottom-20 z-20 hidden rounded-xl border border-slate-200 bg-surface/95 px-3.5 py-2.5 shadow-soft sm:block"
             >
               <div className="flex items-center gap-2 text-sm font-medium text-ink-700">
                 <Sparkles className="h-4 w-4 text-accent-500" />
                 Pixel-perfect UI
               </div>
-            </motion.div>
-            <motion.div
-              animate={{ y: [0, -12, 0] }}
-              transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut', delay: 1.5 }}
-              className="absolute -right-4 top-6 z-20 hidden rounded-xl border border-slate-200 bg-surface/95 px-3.5 py-2.5 shadow-soft sm:block"
+            </div>
+            <div
+              style={{ '--float-by': '-12px', animationDuration: '5.5s', animationDelay: '1.5s' } as CSSProperties}
+              className="motion-safe:animate-float absolute -right-4 top-6 z-20 hidden rounded-xl border border-slate-200 bg-surface/95 px-3.5 py-2.5 shadow-soft sm:block"
             >
               <div className="flex items-center gap-2 text-sm font-medium text-ink-700">
                 <span className="flex h-2 w-2 rounded-full bg-green-500" />
                 99.9% uptime
               </div>
-            </motion.div>
+            </div>
           </div>
-        </motion.div>
+        </div>
       </div>
 
     </section>
@@ -270,6 +266,7 @@ function HeroBackground({
   smoothX: ReturnType<typeof useSpring>;
   smoothY: ReturnType<typeof useSpring>;
 }) {
+  const isDesktop = useIsDesktop();
   const spotlight = useMotionTemplate`radial-gradient(520px circle at ${smoothX}% ${smoothY}%, color-mix(in srgb, var(--color-violet-600) 12%, transparent), transparent 70%)`;
 
   return (
@@ -282,7 +279,8 @@ function HeroBackground({
       <div className="absolute -right-20 top-1/3 h-72 w-72 rounded-full bg-glow/30 blur-[60px] md:hidden" />
 
       {/* Desktop: animated breathing aurora blobs, beams, rings and particles */}
-      <div className="absolute inset-0 hidden md:block">
+      {isDesktop && (
+      <div className="absolute inset-0">
         <motion.div
           animate={{ x: [0, 45, 0], y: [0, -30, 0] }}
           transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
@@ -344,6 +342,7 @@ function HeroBackground({
           />
         ))}
       </div>
+      )}
     </div>
   );
 }

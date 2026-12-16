@@ -1,7 +1,9 @@
 "use client";
-import { MotionConfig, useReducedMotion } from 'framer-motion';
+import { LazyMotion, MotionConfig, useReducedMotion } from 'framer-motion';
 import { ReactLenis } from 'lenis/react';
 import 'lenis/dist/lenis.css';
+
+const loadFeatures = () => import('./motion-features').then((m) => m.default);
 
 export function MotionProvider({ children }: { children: React.ReactNode }) {
   // Respect the OS "reduce motion" setting: skip inertia scrolling entirely
@@ -24,7 +26,8 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
           }}
         />
       )}
-      {children}
+      {/* Components use the light `framer-motion/m`; the animation engine arrives separately */}
+      <LazyMotion features={loadFeatures}>{children}</LazyMotion>
     </MotionConfig>
   );
 }

@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
+import * as motion from 'framer-motion/m';
 import { ArrowLeft, Loader2 } from 'lucide-react';
 import type { Project } from '@/lib/types';
 import { WorkCard } from './Projects';
@@ -83,7 +83,7 @@ export function ProjectsArchive({ initial, seed, pageSize }: { initial: Page; se
           >
             All projects
           </motion.h1>
-          <p className="font-mono text-sm text-slate-500">
+          <p className="font-mono text-sm text-slate-400">
             {initial.total} {initial.total === 1 ? 'project' : 'projects'}
           </p>
         </div>
@@ -106,9 +106,9 @@ export function ProjectsArchive({ initial, seed, pageSize }: { initial: Page; se
             </button>
           )}
           {nextOffset === null && projects.length > 0 && (
-            <p className="text-sm text-slate-500">You&apos;ve reached the end.</p>
+            <p className="text-sm text-slate-400">You&apos;ve reached the end.</p>
           )}
-          {projects.length === 0 && <p className="text-sm text-slate-500">No projects yet.</p>}
+          {projects.length === 0 && <p className="text-sm text-slate-400">No projects yet.</p>}
         </div>
       </div>
     </section>

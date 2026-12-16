@@ -1,6 +1,7 @@
 "use client";
 import { useEffect } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence } from 'framer-motion';
+import * as motion from 'framer-motion/m';
 import { ArrowUpRight, X, Check, Layers, Wrench, Clock, User } from 'lucide-react';
 import { TechPill } from './TechPill';
 import type { Project } from '@/lib/types';

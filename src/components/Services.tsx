@@ -1,6 +1,6 @@
 "use client";
 import Link from 'next/link';
-import { motion } from 'framer-motion';
+import * as motion from 'framer-motion/m';
 import { ArrowUpRight } from 'lucide-react';
 import { services } from '@/data/services';
 import { SectionHeading } from '@/components/SectionHeading';
